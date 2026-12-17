@@ -20,3 +20,6 @@ Five 2:1 cockpit texture slots, live window alpha cutout, fixed inside-facing sh
 - Procedural 3D stations, radar, mandatory cargo scan, and 3D cabin fallback colors. Real orbital scale and the stations are fictionalized. Recorded Thai VO and physical headset checks remain pending. Four custom panoramic cabin textures are not bundled; their procedural fallback is usable.
 
 - `ห้อง 3D` switches directly to geometric cockpit rather than a static panorama. Landing retains the final rig position. Desktop speed and cabin selectors release focus after changes. Deployment runs only for this game's web changes on main (manual dispatch retained), and still uses the existing approved FTPS destination and validation.
+
+## V0.5 — Ship attitude
+Mouse dragging rotates the whole ship rig (cockpit, panorama, HUD, camera and cargo) while the exterior world is fixed. Forward movement follows both yaw and pitch. Quest right stick steers the whole ship; left stick moves. In free/station mode head-guided steering is enabled while moving forward/backward, with a dead zone and capped speed; toggle it off in the UI to use natural head look only. During docking, left stick aligns position, right stick steers, A/B control throttle. Autopilot restores forward attitude; manual docking requires facing the station. No roll. Physical headset comfort still needs testing.

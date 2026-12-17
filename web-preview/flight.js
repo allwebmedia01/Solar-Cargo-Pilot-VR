@@ -13,7 +13,7 @@ export class Flight {
   else{this.x=clamp(this.x-dx*dt*.85,-1,1);this.y=clamp(this.y-dy*dt*.85,-.8,.8);this.speed=clamp(this.speed+(input.throttle||0)*dt*.55,0,1)}
   this.aligned=Math.hypot(this.x,this.y)<.18;
   this.distance=Math.max(.035,this.distance-dt*(.035+.22*this.speed)*(this.aligned?1:.38));
-  if(this.distance<=.04&&this.aligned&&this.speed<=.8){this.distance=0;this.active=false;return true}
+  if(this.distance<=.04&&this.aligned&&this.speed<=.8&&input.facing!==false){this.distance=0;this.active=false;return true}
   return false
  }
  get percent(){return Math.round((1-this.distance)*100)}
