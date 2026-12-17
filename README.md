@@ -44,3 +44,6 @@ Original observatory orbit speed 1x; 3-second countdown, continuously launched d
 
 ## V1.2 — Dynamic celestial avoidance
 Shared 3D sphere clearance for all ten bodies (including Saturn rings). Route segments, gate centers and warp are checked against live positions, with detours around blocked segments. Manual travel clips at safety boundaries; assist follows the same route. A blocked route is hidden rather than drawn through a planet. The safety radii are gameplay approximations.
+
+## V1.3 — Contact pickup and crash
+Capsule contact collects cargo without a button. Moving obstacle contact destroys the ship; swept relative collision checks apply during route and drop. Timer freezes, brief low-flash particle explosion, game-over and retry. Easy retains its obstacle-free training route. Random items now grant speed or warp only; shield removed so collisions are always fatal. Celestial boundary protection unchanged.

@@ -153,5 +153,5 @@ jobs:
           PY
       - name: Verify public preview
         run: |
-          curl --fail --silent --show-error --retry 3 --retry-all-errors 'https://media.allwebgroup.com/solar-cargo-pilot-vr/?v=12' -o /tmp/cargo-preview.html
-          grep -q 'game.js?v=12' /tmp/cargo-preview.html
+          curl --fail --silent --show-error --retry 3 --retry-all-errors 'https://media.allwebgroup.com/solar-cargo-pilot-vr/?v=13' -o /tmp/cargo-preview.html
+          grep -q 'game.js?v=13' /tmp/cargo-preview.html
