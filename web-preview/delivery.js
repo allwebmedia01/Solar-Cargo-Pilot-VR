@@ -20,6 +20,7 @@ export class Delivery{
  get pickupPod(){let best=null,near=Infinity;for(const p of this.pods){if(dist(p.pos,this.earthPos)>45)continue;const d=dist(p.pos,this.last);if(d<near){near=d;best=p}}return best}
  get capsulePos(){return this.pickupPod?.pos||this.launchOrigin()}
  get ready(){return this.phase==='drop'&&dist(this.last,this.target)<=this.course.gateRadius+3}
+ predictedTarget(dt){if(!this.target)return null;const old=this.orbitalTime;try{this.orbitalTime+=dt;return this.target}finally{this.orbitalTime=old}}
  get dropTarget(){const p=this.planetPos,e=this.earthPos,dir=unit(sub(e,p));return add(p,mul(dir,this.course.station?this.course.radius*2.8:this.course.radius+.18))}
  get droppingPos(){return mix(this.dropFrom||this.last,this.dropTarget,clamp(this.releaseTime/2,0,1)**2)}
  launchOrigin(){const e=this.earthPos,dir=unit(sub(this.planetPos,e));return add(e,mul(dir,10.8))}
@@ -37,6 +38,7 @@ export class Delivery{
  if(this.phase==='releasing'){this.releaseTime+=dt;if(this.releaseTime>=2){this.delivered++;this.split.push(this.elapsed);ev.push('delivered');if(this.delivered===2){this.phase='result';this.result='complete';ev.push('complete')}else{this.phase='return';this.index=0;this.items=[];this.hazards=[];ev.push('return')}}return ev}
  if(this.phase==='pickup'||this.phase==='return'){const hit=this.pods.find(p=>dist(p.pos,this.earthPos)<=45&&segmentDistance(prev,pos,p.pos)<= (this.course.level===1?5:3.6));if(hit){this.pods=this.pods.filter(p=>p!==hit);this.cargo=true;this.phase='route';this.buildLeg();ev.push('pickup')}return ev}
  if(this.phase==='route'&&segmentDistance(sub(prev,prevTarget||this.target),sub(pos,this.target),[0,0,0])<=this.course.gateRadius){this.index++;ev.push('gate');if(this.index===this.course.points.length){this.phase='drop';ev.push('dropReady');if(this.course.auto&&this.release()){ev.push('release');return ev}}}
+ if(this.phase==='drop'&&this.course.auto&&this.release()){ev.push('release');return ev}
  if(this.phase==='route')for(const item of this.items){if(!item.taken&&segmentDistance(prev,pos,this.itemPos(item))<3){item.taken=true;this.power(item.type,ev)}}
  if(this.cooldown===0&&this.phase==='route')for(const h of this.hazards){if(segmentDistance(prev,pos,this.hazardPos(h))<h.radius+.65){this.cooldown=2;this.hits++;if(this.shield){this.shield=0;ev.push('shieldHit')}else{this.penalty+=2;this.slow=2;ev.push('hit')}break}}
  return ev}
