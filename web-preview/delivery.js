@@ -1,4 +1,4 @@
-import {missionFrame,motionDelta} from './solar-world-model.js';
+import {missionFrame,motionDelta,BODY_IDS,BODY_SIZES,DELIVERY_BODY_SCALE} from './solar-world-model.js';
 // Fictional compressed flight courses using the original observatory's orbit motion.
 export const COURSES={
  moon:{name:'ดวงจันทร์',level:1,points:[[0,0,-34],[3,1,-53],[-2,0,-72],[0,1,-92]],planet:[0,-5,-122],radius:16,speed:7,seconds:180},
@@ -14,7 +14,7 @@ export function segmentDistance(a,b,p){const d=b.map((v,i)=>v-a[i]),l=d.reduce((
 export class Delivery{
  constructor(){this.reset()}
  reset(){this.phase='idle';this.id=null;this.course=null;this.time=0;this.score=0;this.hull=3;this.index=0;this.items=[];this.hazards=[];this.shield=0;this.boost=0;this.cooldown=0;this.cargo=false;this.releaseTime=0;this.result=null;this.last=[0,0,0];this.dropFrom=null;this.hits=0;this.frame=null;this.shift=[0,0,0];this.orbitalTime=0}
- start(id){if(!COURSES[id])return false;this.reset();this.id=id;this.course=COURSES[id];this.frame=missionFrame(id,this.course.planet);this.phase='pickup';const p=this.course.points;
+ start(id){if(!COURSES[id])return false;this.reset();this.id=id;this.course={...COURSES[id],radius:BODY_SIZES[BODY_IDS.indexOf(id)]*DELIVERY_BODY_SCALE};this.frame=missionFrame(id,this.course.planet);this.phase='pickup';const p=this.course.points;
   this.items=p.slice(0,-1).map((a,i)=>({id:i,type:['star','shield','boost'][i%3],pos:mix(a,p[i+1],.46).map((v,k)=>k===0?v+(i%2? -3:3):v),taken:false}));
   this.hazards=p.slice(0,-1).flatMap((a,i)=>Array.from({length:this.course.level===3?3:2},(_,j)=>({id:i*3+j,base:mix(a,p[i+1],.68).map((v,k)=>k===0?v+(j===0?0:j===1?5:-5):k===1?v+(j===1?2:-1):v),radius:1.1+this.course.level*.18,offset:i*1.7+j*2.1})));
   return true

@@ -6,7 +6,8 @@ export const BODY_TEXTURES=['sun','mercury','venus_atmosphere','earth_daymap','m
 export const BODY_SIZES=[2.15,.34,.55,.58,lunarPairRadii().moon,.44,1.45,1.19,.88,.85];
 export const WORLD_SCALE=6;
 export const BODY_SCALE=2.2;
-export const ORBIT_SPEED=.075;
+export const ORBIT_SPEED=.008;
+export const DELIVERY_BODY_SCALE=10/.58;
 export const EPOCH_ANGLES=[.2,2.6,2.7,3.35,1.1,4.1,5.4,1.7,2.5,5.8];
 export const HOME=[-21,-8,-8];
 export function solarPositions(time=0){
@@ -18,13 +19,15 @@ export function solarPositions(time=0){
 // Delivery framing is an independent rigid rotation + translation, never per-body fake orbits.
 export function missionFrame(id,desired,at=0){
  const p=solarPositions(at),earth=p.earth,body=p[id];
- const source=Math.atan2(body[0]-earth[0],body[2]-earth[2]),target=Math.atan2(desired[0]-HOME[0],desired[2]-HOME[2]);
+ const delta=body.map((v,i)=>v-earth[i]),dest=desired.map((v,i)=>v-HOME[i]);
+ const source=Math.atan2(delta[0],delta[2]),target=Math.atan2(dest[0],dest[2]);
  const yaw=target-source,cos=Math.cos(yaw),sin=Math.sin(yaw);
- const rotate=([x,y,z])=>[x*cos+z*sin,y,-x*sin+z*cos];
- const rotated=rotate(body.map((v,i)=>v-earth[i]));
- // A uniform scale preserves orbit shapes and relative distances; each level gets a playable span.
- const scale=Math.hypot(desired[0]-HOME[0],desired[2]-HOME[2])/Math.max(.01,Math.hypot(rotated[0],rotated[2]));
- const transform=(pos)=>rotate(pos.map((v,i)=>v-earth[i])).map((v,i)=>v*scale+HOME[i]);
- return {yaw,scale,transform};
+ const fx=Math.sin(target),fz=Math.cos(target);
+ const tilt=Math.atan2(dest[1],Math.hypot(dest[0],dest[2]))-Math.atan2(delta[1],Math.hypot(delta[0],delta[2]));
+ const ct=Math.cos(tilt),st=Math.sin(tilt);
+ const scale=Math.hypot(...dest)/Math.max(.01,Math.hypot(...delta));
+ const direction=([x,y,z])=>{const rx=x*cos+z*sin,rz=-x*sin+z*cos,parallel=rx*fx+rz*fz,shift=parallel*(ct-1)-y*st;return [(rx+shift*fx)*scale,(parallel*st+y*ct)*scale,(rz+shift*fz)*scale]};
+ const transform=pos=>direction(pos.map((v,i)=>v-earth[i])).map((v,i)=>v+HOME[i]);
+ return {yaw,scale,direction,transform};
 }
 export function motionDelta(id,time,frame){const now=frame.transform(solarPositions(time)[id]),initial=frame.transform(solarPositions(0)[id]);return now.map((v,i)=>v-initial[i])}

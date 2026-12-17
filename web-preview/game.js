@@ -17,7 +17,7 @@ $('hudToggle').onclick=()=>{cleanView=!cleanView;updateHUDToggle();refresh()};
 function updateHUDToggle(){$('hudToggle').textContent=cleanView?'แสดง HUD':'มุมมองโล่ง'}
 $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'เปิดเสียง':'ปิดเสียง';if(!muted)cue('ok')};
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');renderer.xr.setFramebufferScaleFactor(1);$('space').append(renderer.domElement);
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(63,innerWidth/innerHeight,.04,1800),rig=new T.Group();scene.add(rig);rig.add(camera);camera.position.set(0,0,0);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(63,innerWidth/innerHeight,.04,10000),rig=new T.Group();scene.add(rig);rig.add(camera);camera.position.set(0,0,0);
 const loader=new T.TextureLoader(),textures={};function tex(n){if(!textures[n]){const t=loader.load('assets/'+n);t.colorSpace=T.SRGBColorSpace;textures[n]=t}return textures[n]}
 const bg=tex('NASA-DeepStarMap-4k.jpg');bg.mapping=T.EquirectangularReflectionMapping;scene.background=bg;scene.add(new T.HemisphereLight(0xa9d4ff,0x15202a,1.05));const sun=new T.DirectionalLight(0xffe5c7,2.4);sun.position.set(-8,6,3);scene.add(sun);
 const cockpit=new T.Group(),world=new T.Group(),ui=new T.Group(),cargo=new T.Group();scene.add(world);rig.add(cockpit,ui,cargo);

@@ -8,7 +8,7 @@ function capsule(){const g=new T.Group();const body=mesh(g,new T.CapsuleGeometry
 export class DeliveryScene{
  constructor(parent,delivery,stations,tex){this.root=new T.Group();parent.add(this.root);this.d=delivery;this.rings=[];this.rocks=[];this.items=[];const d=delivery,c=d.course;
   this.solar=new SolarWorld(this.root,tex,d.frame,{destination:d.id,destinationRadius:c.radius});
-  this.planet=this.solar.bodies[d.id].group;this.planet.position.set(...d.planetPos);
+  this.planet=this.solar.bodies[d.id].group;
   this.pod=capsule();this.root.add(this.pod);this.pod.position.set(...LAUNCH);
   const pickup=new T.Group();pickup.position.set(...PICKUP);mesh(pickup,new T.TorusGeometry(2.7,.045,6,48),mat(0xffc66b));this.root.add(pickup);this.pickup=pickup;
   c.points.forEach((p,i)=>{const g=new T.Group();g.position.set(...p);const m=mat(0x43cdec);mesh(g,new T.TorusGeometry(3.6,.07,8,56),m);for(let j=0;j<12;j++){const a=j*Math.PI/6;mesh(g,new T.BoxGeometry(.10,.28,.10),m,[Math.cos(a)*3.6,Math.sin(a)*3.6,0]).rotation.z=a-Math.PI/2}this.root.add(g);this.rings.push({g,m})});
@@ -16,7 +16,7 @@ export class DeliveryScene{
   d.hazards.forEach((h,i)=>{const geo=new T.IcosahedronGeometry(h.radius,1);const p=geo.attributes.position;for(let k=0;k<p.count;k++){const v=1+.12*Math.sin(p.getX(k)*9+p.getY(k)*13+p.getZ(k)*7+i);p.setXYZ(k,p.getX(k)*v,p.getY(k)*v,p.getZ(k)*v)}geo.computeVertexNormals();const rock=mesh(this.root,geo,new T.MeshStandardMaterial({color:0x897969,roughness:1,flatShading:true}));this.rocks.push(rock)});
   d.items.forEach(item=>{const color={star:0xffd76b,shield:0x78f6ff,boost:0xad91ff}[item.type];const g=new T.Group();g.position.set(...item.pos);const shape=item.type==='shield'?new T.IcosahedronGeometry(.63,0):item.type==='boost'?new T.OctahedronGeometry(.72):new T.TetrahedronGeometry(.8);mesh(g,shape,new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.65,metalness:.35,roughness:.25}));mesh(g,new T.TorusGeometry(.94,.04,6,32),mat(color));this.root.add(g);this.items.push(g)});
  }
- update(dt,viewer){const d=this.d;this.solar.update(d.orbitalTime,viewer);this.planet.position.set(...d.planetPos);const p=this.trail.geometry.attributes.position;let k=0;for(let i=0;i<d.course.points.length;i++){const a=point(i?d.gatePos(i-1):PICKUP),b=point(d.gatePos(i));for(let j=1;j<7;j++){const v=a.clone().lerp(b,j/7);p.setXYZ(k++,v.x,v.y,v.z)}}p.needsUpdate=true;this.trail.geometry.computeBoundingSphere();
+ update(dt,viewer){const d=this.d;this.solar.update(d.orbitalTime,viewer);const p=this.trail.geometry.attributes.position;let k=0;for(let i=0;i<d.course.points.length;i++){const a=point(i?d.gatePos(i-1):PICKUP),b=point(d.gatePos(i));for(let j=1;j<7;j++){const v=a.clone().lerp(b,j/7);p.setXYZ(k++,v.x,v.y,v.z)}}p.needsUpdate=true;this.trail.geometry.computeBoundingSphere();
   this.pickup.visible=d.phase==='pickup';this.pickup.rotation.z+=dt*.35;
   this.pod.visible=d.phase==='pickup'||d.phase==='releasing'||d.result==='complete';if(d.phase==='pickup')this.pod.position.set(...d.capsulePos);else if(d.phase==='releasing'||d.result==='complete')this.pod.position.set(...d.droppingPos);this.pod.rotation.z+=dt*.45;
   this.rings.forEach(({g,m},i)=>{g.position.set(...d.gatePos(i));g.visible=(d.phase==='pickup'||d.phase==='route')?i>=d.index:i===this.rings.length-1&&d.phase==='drop';const active=i===d.index&&d.phase==='route';m.color.setHex(d.phase==='drop'?0xffc66b:active?0x72ffbd:0x377d9e);g.scale.setScalar(active?1+Math.sin(d.time*3)*.025:1)});
