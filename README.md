@@ -38,3 +38,6 @@ Reuses orbit-model.js, planetary-environment.js, solar-atmosphere.js and visual-
 
 ## V1.0 — Exhibition arcade
 Three clear level cards on desktop and three choices in XR. Easy Moon: 3 wide gates, no damaging obstacles, heading assist, automatic delivery. Normal Mars: 5 gates, slow hazards, manual release. Hard Saturn: 7 gates, more/faster hazards, orbital station instead of surface delivery. Only current ring highlighted; compact status, radar, score and 1–3 star results. Settings moved under gear. Existing solar system and cabins preserved. Time budgets are 120/180/240 seconds; actual play time depends on piloting.
+
+## V1.1 — Two-delivery time trial
+Original observatory orbit speed 1x; 3-second countdown, continuously launched drifting Earth cargo, dynamic full route after pickup, return to Earth for a second load, elapsed time including 2-second collision penalties. Shift / right controller grip or A accelerates; speed, warp and random items; warp stops short of next checkpoint. Saturn uses orbital station. Both loads target the chosen level's destination. Compressed distances, not real ephemerides. No recorded VO added.
