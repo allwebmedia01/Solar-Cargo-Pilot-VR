@@ -9,17 +9,18 @@ jupiter:{name:'ดาวพฤหัสบดี',en:'JUPITER',tex:'jupiter',fac
 saturn:{name:'ดาวเสาร์',en:'SATURN',tex:'saturn',fact:'วงแหวนมีอนุภาคน้ำแข็งและหินจำนวนมาก',cargo:'ตัวอย่างวงแหวน',color:0xf3db9d,size:3},
 uranus:{name:'ดาวยูเรนัส',en:'URANUS',tex:'uranus',fact:'แกนหมุนเอียงประมาณ 98 องศา',cargo:'ข้อมูลสนามแม่เหล็ก',color:0x87dce6,size:2.6},
 neptune:{name:'ดาวเนปจูน',en:'NEPTUNE',tex:'neptune',fact:'ดาวเนปจูนมีลมความเร็วสูงมาก',cargo:'ข้อมูลความเร็วลม',color:0x729bf3,size:2.6}};
-export const routes={classic:['earth','moon','mercury','venus','mars','belt','jupiter','saturn','uranus','neptune','earth'],alternate:['earth','moon','venus','mercury','mars','belt','saturn','jupiter','neptune','uranus','earth']};
+export const routes={quick:['earth','moon','mars','earth'],classic:['earth','moon','mercury','venus','mars','belt','jupiter','saturn','uranus','neptune','earth'],alternate:['earth','moon','venus','mercury','mars','belt','saturn','jupiter','neptune','uranus','earth']};
+export const routeTimes={quick:180,classic:420,alternate:420};
 export class Mission{
  constructor(){this.reset()}
- reset(){this.route=[];this.i=0;this.phase='menu';this.score=0;this.delivered=0;this.wrong=0;this.manifest=[];this.pending=[];this.held=null;this.deadline=0;this.total=0}
- start(route='classic',now=Date.now()){if(!routes[route])return false;this.reset();this.route=[...routes[route]];this.deadline=now+420000;this.phase='station';this.arrive();return true}
- get current(){return this.route[this.i]} get next(){return this.route[this.i+1]}
+ reset(){this.route=[];this.i=0;this.phase='menu';this.score=0;this.delivered=0;this.wrong=0;this.manifest=[];this.pending=[];this.held=null;this.deadline=0;this.total=0;this.outcome=null;this.visited=[];this.routeId=null}
+ start(route='classic',now=Date.now()){if(!routes[route])return false;this.reset();this.routeId=route;this.route=[...routes[route]];this.deadline=now+routeTimes[route]*1000;this.phase='station';this.arrive();return true}
+ get current(){return this.route[this.i]} get next(){return this.route[this.i+1]} get targetTotal(){return Math.max(0,(this.route.length-1)*2)} get progress(){return this.targetTotal?this.delivered/this.targetTotal:0}
  remaining(now=Date.now()){return Math.max(0,Math.ceil((this.deadline-now)/1000))}
- arrive(){const arriving=this.manifest.filter(c=>c.dest===this.current);this.delivered+=arriving.length;this.score+=arriving.length*100;this.manifest=this.manifest.filter(c=>c.dest!==this.current);this.held=null;this.pending=[];if(!this.next){this.phase='result';return}this.pending=[{id:this.i+'a',dest:this.next,label:STATIONS[this.current].cargo},{id:this.i+'b',dest:'earth',label:'ข้อมูลวิทยาศาสตร์'}];this.total+=2;this.phase='station'}
+ arrive(){if(!this.visited.includes(this.current))this.visited.push(this.current);const arriving=this.manifest.filter(c=>c.dest===this.current);this.delivered+=arriving.length;this.score+=arriving.length*100;this.manifest=this.manifest.filter(c=>c.dest!==this.current);this.held=null;this.pending=[];if(!this.next){this.outcome='complete';this.phase='result';return}this.pending=[{id:this.i+'a',dest:this.next,label:STATIONS[this.current].cargo},{id:this.i+'b',dest:'earth',label:'ข้อมูลวิทยาศาสตร์'}];this.total+=2;this.phase='station'}
  collect(id){if(this.phase!=='station'||this.held)return false;const i=this.pending.findIndex(c=>c.id===id);if(i<0)return false;this.held=this.pending.splice(i,1)[0];return true}
  sort(dest){if(!this.held||this.phase!=='station')return false;if(dest!==this.held.dest){this.wrong++;this.score=Math.max(0,this.score-10);return false}this.manifest.push(this.held);this.held=null;this.score+=20;return true}
  travel(){if(this.phase!=='station'||this.held||this.pending.length||!this.next)return false;this.phase='travel';return true}
  land(){if(this.phase!=='travel')return false;this.i++;this.arrive();return true}
- tick(now=Date.now()){if(['station','travel'].includes(this.phase)&&now>=this.deadline){this.phase='result';return true}return false}
+ tick(now=Date.now()){if(['station','travel'].includes(this.phase)&&now>=this.deadline){this.outcome='timeout';this.phase='result';return true}return false}
 }

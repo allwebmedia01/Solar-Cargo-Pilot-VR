@@ -8,8 +8,8 @@ export function createCabin(scene,fallback,notify=()=>{}){
  async function show(i){
   index=(i+CABINS.length)%CABINS.length;const requested=index,token=++generation;
   notify(requested,'loading');
-  const path=requested===0?'assets/cockpits/cockpit-01.png':'assets/cockpits/cockpit-'+String(requested+1).padStart(2,'0')+'.webp';
-  try{const t=await loader.loadAsync(local.get(requested)||path);
+  const stem='assets/cockpits/cockpit-'+String(requested+1).padStart(2,'0');const candidates=local.has(requested)?[local.get(requested)]:requested===0?[stem+'.png',stem+'.webp']:[stem+'.webp',stem+'.png'];
+  try{let t;for(const path of candidates){try{t=await loader.loadAsync(path);break}catch{if(token!==generation)return false}}if(!t)throw Error('Cabin unavailable');
    if(token!==generation){t.dispose();return false}
    t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;material.map?.dispose();material.map=t;material.needsUpdate=true;shell.visible=true;fallback.visible=false;loaded=requested;notify(index,'ready');return true;
   }catch{if(token!==generation)return false;shell.visible=false;fallback.visible=true;loaded=-1;notify(index,'missing');return false}

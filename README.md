@@ -6,3 +6,10 @@ Run: npm test; npm start; http://localhost:4177. WebXR requires HTTPS or localho
 Planet textures: Solar System Scope, CC BY 4.0 (https://www.solarsystemscope.com/textures/); star map NASA GSFC; Three.js MIT; Sarabun OFL; assets reused from local Space-Mission-VR. Institution logo from source project. No voice recording yet.
 ## V0.2 cockpit panorama
 Five 2:1 cockpit texture slots, live window alpha cutout, fixed inside-facing shell, selectable on desktop and VR start menu. Desktop drag now supports full yaw and near-vertical pitch. A procedural 360 room is the fallback. Extract the separately supplied cockpit asset pack into this repository before publishing to load the five generated textures by default. This is a monoscopic panorama; it does not provide true 6DoF interior geometry.
+
+## V0.3 — Flight & Cargo
+- Quick mission: 3 minutes, 6 cargo capsules; full A/B: 7 minutes, 20 capsules, all 10 unique destinations. Return to Earth counts as the final visit.
+- Flight starts with autopilot for accessibility. Move arrow keys or left VR thumbstick to disengage; W/S or right thumbstick change speed. Center the docking ring and keep speed at or below 80%. Click the assist panel (or press A) to recover. No forced camera rotation or translation in VR.
+- C changes cabin, mouse drag looks around, click/trigger selects. Reset clears session. Optional quiet synthesized feedback, no external audio. `solar-cargo-voice` events expose start/collect/departure/arrival/timeout/reset for future prerecorded Thai VO.
+- Only cockpit-01.png is presently bundled; slots 02–05 accept either PNG or WebP and use the 3D fallback when absent. Monoscopic panorama remains a visual approximation.
+- Run `npm test` and `node --check web-preview/game.js` before deploying. Existing FTPS workflow stays manually triggered. Physical Quest performance and comfort need onsite testing.
