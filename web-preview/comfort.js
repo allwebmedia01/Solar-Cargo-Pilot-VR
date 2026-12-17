@@ -12,10 +12,10 @@ export class ComfortFlight{
  const target=amount?Math.min(COMFORT_LIMIT,(input.accelerate?COMFORT_BOOST:COMFORT_CRUISE)*Math.min(1.5,boost)):0;
  if(!amount)this.speed=0;else this.speed+=clamp(target-this.speed,-18*dt,12*dt);
  let yaw=0,pitch=0;
- if(Math.abs(input.turnX)<.3)this.yawLatch=false;
- if(Math.abs(input.turnY)<.3)this.pitchLatch=false;
- if(Math.abs(input.turnX)>.65&&!this.yawLatch){yaw=Math.sign(input.turnX)*Math.PI/6;this.yawLatch=true}
- if(Math.abs(input.turnY)>.65&&!this.pitchLatch){pitch=Math.sign(input.turnY)*Math.PI/12;this.pitchLatch=true}
+ if(Math.abs(input.turnX||0)<.3)this.yawLatch=false;
+ if(Math.abs(input.turnY||0)<.3)this.pitchLatch=false;
+ if(Math.abs(input.turnX||0)>.65&&!this.yawLatch){yaw=Math.sign(input.turnX)*Math.PI/6;this.yawLatch=true}
+ if(Math.abs(input.turnY||0)>.65&&!this.pitchLatch){pitch=Math.sign(input.turnY)*Math.PI/12;this.pitchLatch=true}
  return {x,y,z,speed:this.speed,yaw,pitch};
  }
 }
