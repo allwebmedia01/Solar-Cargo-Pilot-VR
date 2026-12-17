@@ -50,3 +50,6 @@ Capsule contact collects cargo without a button. Moving obstacle contact destroy
 
 ## V1.4 — Single cargo beacon
 Exactly one persistent capsule per delivery round. First launch after countdown; second only after first delivery. No periodic spawning or expiry. Gold pulsing world-space beacon follows capsule, gold radar marker and launch cue; beacon disappears on pickup. Capsule continues drifting with collision-safe movement. All V1.3 crash rules retained.
+
+## V1.5 — VR Comfort
+Immersive VR automatically uses independent head look, manual ship movement, 30-degree yaw / 15-degree pitch snap turns with short black transitions, gradual acceleration capped at 36 scene units/s, no inertial drift on stick release, no automatic chase or orbital compensation, and no forced planet-boundary displacement. Orbit rate is 4% of the original exhibition animation during comfort mode (relative periods unchanged), not real time. Warp uses a brief fade. Desktop legacy controls preserved; append `&comfort=1` to preview the comfort profile. Physical Quest testing required.
