@@ -16,5 +16,6 @@ export function createCabin(scene,fallback,notify=()=>{}){
   }catch{if(token!==generation)return false;shell.visible=false;fallback.visible=true;loaded=-1;notify(index,'missing');return false}
  }
  function importFiles(files){for(const f of files){const m=f.name.match(/^cockpit-0?([1-5])\.(webp|png)$/i);if(!m)continue;const i=Number(m[1])-1;if(local.has(i))URL.revokeObjectURL(local.get(i));local.set(i,URL.createObjectURL(f))}return show(local.has(index)?index:[...local.keys()][0]??index)}
- return {show,next:()=>show(index+1),importFiles,get index(){return index},get loaded(){return loaded}};
+ function show3D(){generation++;shell.visible=false;fallback.visible=true;loaded=-1;styleFallback(index);notify(index,'3d');return true}
+ return {show,show3D,next:()=>show(index+1),importFiles,get index(){return index},get loaded(){return loaded}};
 }

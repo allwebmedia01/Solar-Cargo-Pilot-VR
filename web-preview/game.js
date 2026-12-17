@@ -26,8 +26,8 @@ for(const sign of [-1,1]){
  box(cockpit,sign*1.5,1.59,0,.04,.025,4.6,glow);
  box(cockpit,sign*1.54,-.98,0,.04,.025,4.6,glow);
 }
-const cabin=createCabin(rig,cockpit,(i,state)=>{if($('cabin'))$('cabin').value=String(i);if($('cabinStatus'))$('cabinStatus').textContent=state==='ready'?CABINS[i]:state==='missing'?'ยังไม่มีไฟล์ห้องนี้ · ใช้ห้อง 3D สำรอง':'กำลังโหลดห้อง…';});
-$('cabin').onchange=e=>cabin.show(Number(e.target.value));$('cabinFiles').onchange=e=>cabin.importFiles(e.target.files);
+const cabin=createCabin(rig,cockpit,(i,state)=>{if($('cabin'))$('cabin').value=String(i);if($('cabinStatus'))$('cabinStatus').textContent=state==='ready'?CABINS[i]:state==='3d'?'ห้องนักบิน 3D':state==='missing'?'ห้องนักบิน 3D สำรอง':'กำลังโหลดห้อง…';});
+$('cabin').onchange=e=>{cabin.show(Number(e.target.value));e.target.blur()};$('cabin3d').onclick=()=>cabin.show3D();$('cabinFiles').onchange=e=>cabin.importFiles(e.target.files);
 $('recenter').onclick=()=>{yaw=0;pitch=0;camera.rotation.set(0,0,0);if(mission.phase!=='travel')homePose()};
 const sphere=new T.SphereGeometry(1,48,32);let planet=null,ring=null;const pickables=[];let hint='',lastSecond=-1,activeStation=null;let beacon=null;
 function disposeObject(root){const geos=new Set(),mats=new Set();root.traverse(o=>{if(o.geometry&&o.geometry!==sphere)geos.add(o.geometry);for(const mat of Array.isArray(o.material)?o.material:[o.material])if(mat)mats.add(mat)});for(const geo of geos)geo.dispose();for(const mat of mats){if(mat.map?.isCanvasTexture)mat.map.dispose();mat.dispose()}}
@@ -71,10 +71,10 @@ function flightInput(){
  for(const c of controllers){const src=c.userData.input,a=src?.gamepad?.axes;if(!a)continue;const ax=a.length>=4?a[2]:a[0],ay=a.length>=4?a[3]:a[1],dead=v=>Math.abs(v||0)>.18?v:0;if(src.handedness==='right'){if(travel)throttle-=dead(ay);else y-=dead(ay)}else{x+=dead(ax);if(travel)y-=dead(ay);else z-=dead(ay)}}
  const clip=v=>T.MathUtils.clamp(v,-1,1);return{x:clip(x),y:clip(y),z:clip(z),throttle:clip(throttle)}
 }
-$('speed').oninput=e=>nav.setSpeed(Number(e.target.value));
+$('speed').oninput=e=>nav.setSpeed(Number(e.target.value));$('speed').onchange=e=>e.target.blur();
 $('free').onclick=startFree;
 for(const el of document.querySelectorAll('[data-axis]')){const axis=el.dataset.axis,v=Number(el.dataset.value);let p=null;el.addEventListener('pointerdown',e=>{e.preventDefault();p=e.pointerId;el.setPointerCapture(p);touchInput[axis]=v;if(axis==='z')touchInput.throttle=v});const clear=()=>{p=null;touchInput[axis]=0;if(axis==='z')touchInput.throttle=0};el.addEventListener('pointerup',clear);el.addEventListener('pointercancel',clear);el.addEventListener('lostpointercapture',clear)}
-;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw,pitch};renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!down||renderer.xr.isPresenting)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;yaw=down.yaw-dx*.004;pitch=T.MathUtils.clamp(down.pitch-dy*.004,-Math.PI/2+.015,Math.PI/2-.015);camera.rotation.set(pitch,yaw,0,'YXZ')});renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(moved<7){scene.updateMatrixWorld(true);ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);select(ray)}});renderer.domElement.addEventListener('pointercancel',()=>down=null);
+;renderer.domElement.addEventListener('pointerdown',e=>{document.activeElement?.blur?.();down={x:e.clientX,y:e.clientY,yaw,pitch};renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!down||renderer.xr.isPresenting)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;yaw=down.yaw-dx*.004;pitch=T.MathUtils.clamp(down.pitch-dy*.004,-Math.PI/2+.015,Math.PI/2-.015);camera.rotation.set(pitch,yaw,0,'YXZ')});renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(moved<7){scene.updateMatrixWorld(true);ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);select(ray)}});renderer.domElement.addEventListener('pointercancel',()=>down=null);
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(navigator.xr){navigator.xr.isSessionSupported('immersive-vr').then(ok=>{$('vr').disabled=!ok;$('vr').textContent=ok?'เข้า VR':'VR ไม่พร้อม'}).catch(()=>{$('vr').textContent='VR ไม่พร้อม'});$('vr').onclick=async()=>{try{camera.rotation.set(0,0,0);const session=await navigator.xr.requestSession('immersive-vr');await renderer.xr.setSession(session);session.addEventListener('end',()=>{$('vr').textContent='เข้า VR'})}catch(e){$('vr').textContent='เปิด VR ไม่สำเร็จ'}}}else $('vr').textContent='ใช้ HTTPS / Quest Browser';
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});await Promise.allSettled([document.fonts.load('700 40px Sarabun'),document.fonts.load('40px Sarabun')]);refresh();cabin.show(0);
 renderer.setAnimationLoop(t=>{
@@ -87,7 +87,7 @@ renderer.setAnimationLoop(t=>{
   if(flight.assist&&(Math.abs(input.x)>.25||Math.abs(input.y)>.25||Math.abs(input.throttle)>.25)){flight.setAssist(false);travelAssist=false;refresh()}
   const landed=flight.update(dt,input);
   applyApproach();
-  if(landed){mission.land();homePose();cue('dock');hint='';announce('arrival',{station:mission.current});refresh()}
+  if(landed){mission.land();nav.x=rig.position.x;nav.y=rig.position.y;nav.z=rig.position.z;cue('dock');hint='';announce('arrival',{station:mission.current});refresh()}
   else if(t-lastFlightUpdate>350){lastFlightUpdate=t;updateFlightHUD();paintRadar()}
  }
  if(mission.phase==='free'&&t-lastFlightUpdate>160){lastFlightUpdate=t;paintRadar()}
