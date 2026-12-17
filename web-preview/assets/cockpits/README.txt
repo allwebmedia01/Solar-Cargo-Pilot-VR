@@ -1,0 +1,1 @@
+Place cockpit-01.webp through cockpit-05.webp here. Alpha marks the live 3D windows. Alternatively import the files through the desktop UI. The fallback is a fixed 3D cockpit.
