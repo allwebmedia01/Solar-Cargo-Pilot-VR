@@ -8,7 +8,7 @@ export class DeliveryScene{
   for(let i=0;i<10;i++){const o=capsule();this.root.add(o);o.visible=false;this.pods.push(o)}
   this.drop=capsule();this.root.add(this.drop);this.drop.visible=false;
   for(let i=0;i<d.course.points.length;i++){const g=new T.Group(),m=mat(0x72ffbd);mesh(g,new T.TorusGeometry(d.course.gateRadius,.12,8,48),m);this.root.add(g);this.rings.push({g,m})}
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(3*(d.course.points.length+2)),3));this.trail=new T.Line(geo,new T.LineBasicMaterial({color:0x66dcff,transparent:true,opacity:.55,depthWrite:false}));this.trail.frustumCulled=false;this.root.add(this.trail);
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(3*512),3));this.trail=new T.Line(geo,new T.LineBasicMaterial({color:0x66dcff,transparent:true,opacity:.55,depthWrite:false}));this.trail.frustumCulled=false;this.root.add(this.trail);
   if(d.course.station){this.station=new T.Group();const hull=new T.MeshStandardMaterial({color:0xbcd4e5,metalness:.65,roughness:.38});mesh(this.station,new T.CylinderGeometry(1.4,1.4,3,16),hull).rotation.x=Math.PI/2;mesh(this.station,new T.TorusGeometry(1.6,.18,8,32),mat(0xffc66b),[0,0,1.6]);for(const sign of [-1,1])mesh(this.station,new T.BoxGeometry(5,1.5,.12),new T.MeshStandardMaterial({color:0x28548e,metalness:.4,roughness:.5}),[sign*3.7,0,0]);this.root.add(this.station)}
  }
  clearLeg(){this.leg.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});this.leg.clear();this.items=[];this.rocks=[]}
@@ -17,7 +17,7 @@ export class DeliveryScene{
   const key=d.cargo||d.phase==='drop'?String(d.delivered):'';if(key!==this.propsKey){this.propsKey=key;if(key==='')this.clearLeg();else this.buildLeg()}
   this.pods.forEach((o,i)=>{const p=d.pods[i];o.visible=!!p;if(p){o.position.set(...p.pos);o.rotation.y+=dt*.6}});
   this.drop.visible=d.phase==='releasing';if(this.drop.visible)this.drop.position.set(...d.droppingPos);
-  const path=[];if(d.phase==='route'){path.push(viewer.toArray());for(let i=d.index;i<d.course.points.length;i++)path.push(d.gatePos(i))}else if(d.phase==='return'&&d.target){path.push(viewer.toArray(),d.target)}this.trail.visible=path.length>1;const p=this.trail.geometry.attributes.position;path.forEach((v,i)=>p.setXYZ(i,...v));p.needsUpdate=true;this.trail.geometry.setDrawRange(0,path.length);
+  const path=['route','return','drop'].includes(d.phase)?d.routePath():[];this.trail.visible=path.length>1;const p=this.trail.geometry.attributes.position;path.slice(0,512).forEach((v,i)=>p.setXYZ(i,...v));p.needsUpdate=true;this.trail.geometry.setDrawRange(0,Math.min(512,path.length));
   this.rings.forEach(({g,m},i)=>{g.position.set(...d.gatePos(i));const next=i===d.index;g.visible=d.phase==='route'?i>=d.index:d.phase==='drop'&&i===this.rings.length-1;m.color.setHex(d.phase==='drop'?0xffc66b:next?0x72ffbd:0x315e78);if(i>0)g.lookAt(vec(d.gatePos(i-1)));else g.lookAt(vec(d.earthPos));g.scale.setScalar(next?1+Math.sin(d.time*3)*.025:1)});
   this.rocks.forEach((o,i)=>{o.position.set(...d.hazardPos(d.hazards[i]));o.rotation.x+=dt*.3;o.rotation.y+=dt*.4});this.items.forEach((o,i)=>{o.position.set(...d.itemPos(d.items[i]));o.visible=!d.items[i].taken;o.rotation.y+=dt*1.5});
  }

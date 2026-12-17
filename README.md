@@ -41,3 +41,6 @@ Three clear level cards on desktop and three choices in XR. Easy Moon: 3 wide ga
 
 ## V1.1 — Two-delivery time trial
 Original observatory orbit speed 1x; 3-second countdown, continuously launched drifting Earth cargo, dynamic full route after pickup, return to Earth for a second load, elapsed time including 2-second collision penalties. Shift / right controller grip or A accelerates; speed, warp and random items; warp stops short of next checkpoint. Saturn uses orbital station. Both loads target the chosen level's destination. Compressed distances, not real ephemerides. No recorded VO added.
+
+## V1.2 — Dynamic celestial avoidance
+Shared 3D sphere clearance for all ten bodies (including Saturn rings). Route segments, gate centers and warp are checked against live positions, with detours around blocked segments. Manual travel clips at safety boundaries; assist follows the same route. A blocked route is hidden rather than drawn through a planet. The safety radii are gameplay approximations.
