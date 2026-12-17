@@ -13,3 +13,8 @@ Five 2:1 cockpit texture slots, live window alpha cutout, fixed inside-facing sh
 - C changes cabin, mouse drag looks around, click/trigger selects. Reset clears session. Optional quiet synthesized feedback, no external audio. `solar-cargo-voice` events expose start/collect/departure/arrival/timeout/reset for future prerecorded Thai VO.
 - Only cockpit-01.png is presently bundled; slots 02–05 accept either PNG or WebP and use the 3D fallback when absent. Monoscopic panorama remains a visual approximation.
 - Run `npm test` and `node --check web-preview/game.js` before deploying. Existing FTPS workflow stays manually triggered. Physical Quest performance and comfort need onsite testing.
+
+## V0.4 — Free flight and orbital stations
+- Real rig translation: cockpit, UI and cargo move with the player; stars/planets/stations are world-fixed. WASD or arrows move in the viewing plane, Q/E or Shift/Space descend/ascend; left VR stick translates, right VR stick changes height. Use the speed slider (0.8–3.2 scene units/s). R or recenter returns to the origin. Free flight has no timer; change destinations using the in-world controls.
+- During timed transit, steer with arrows or A/D and Q/E, adjust throttle with W/S; F toggles assistance. On VR, left stick aligns the ship, right stick adjusts throttle. The station is fixed and the ship approaches it with no forced camera rotation. Assistance preference persists between legs.
+- Procedural 3D stations, radar, mandatory cargo scan, and 3D cabin fallback colors. Real orbital scale and the stations are fictionalized. Recorded Thai VO and physical headset checks remain pending. Four custom panoramic cabin textures are not bundled; their procedural fallback is usable.
