@@ -11,7 +11,7 @@ export function createCabin(scene,fallback,notify=()=>{}){
   try{const t=await loader.loadAsync(local.get(requested)||'assets/cockpits/cockpit-'+String(requested+1).padStart(2,'0')+'.webp');
    if(token!==generation){t.dispose();return false}
    t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;material.map?.dispose();material.map=t;material.needsUpdate=true;shell.visible=true;fallback.visible=false;loaded=requested;notify(index,'ready');return true;
-  }catch{if(token!==generation)return false;notify(index,'missing');return false}
+  }catch{if(token!==generation)return false;shell.visible=false;fallback.visible=true;loaded=-1;notify(index,'missing');return false}
  }
  function importFiles(files){for(const f of files){const m=f.name.match(/^cockpit-0?([1-5])\.webp$/i);if(!m)continue;const i=Number(m[1])-1;if(local.has(i))URL.revokeObjectURL(local.get(i));local.set(i,URL.createObjectURL(f))}return show(local.has(index)?index:[...local.keys()][0]??index)}
  return {show,next:()=>show(index+1),importFiles,get index(){return index},get loaded(){return loaded}};
