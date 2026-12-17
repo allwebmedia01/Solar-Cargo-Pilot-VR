@@ -26,3 +26,6 @@ Mouse dragging rotates the whole ship rig (cockpit, panorama, HUD, camera and ca
 
 ## V0.6 — Clear windshield
 Compact ship-local controls moved below and to the sides of the central sightline. No large central panels during play; facts are available on demand. H / มุมมองโล่ง hides nonessential indicators but preserves required interactions. Desktop and VR share the dashboard. Visual comfort and readability still need physical Quest testing.
+
+## V0.7 — Seven selectable cockpits
+Six new RGBA 2:1 cockpit textures bundled as optimized WebP (02–07), with the original PNG retained as 01. Default 02 Orbital Explorer. Per-asset pitch correction centers the forward window. Panorama alpha reveals the live scene; the 3D room and manual image import remain supported. The generated images are monoscopic artwork, not verified seamless or stereoscopic full-sphere captures.

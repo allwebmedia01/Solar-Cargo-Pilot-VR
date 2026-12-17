@@ -1,1 +1,1 @@
-Place cockpit-01.webp through cockpit-05.webp here. Alpha marks the live 3D windows. Alternatively import the files through the desktop UI. The fallback is a fixed 3D cockpit.
+01 original PNG; 02–07 generated 1774 × 887 RGBA WebP cockpit panoramas. Alpha cutouts show the live world. The new default is 02 Orbital Explorer. The 3D cockpit fallback and custom PNG/WebP import remain available. These are monoscopic panoramic artwork, not geometric 6DoF interiors; seam and pole continuity are not guaranteed.
