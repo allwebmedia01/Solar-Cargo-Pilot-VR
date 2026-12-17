@@ -53,3 +53,6 @@ Exactly one persistent capsule per delivery round. First launch after countdown;
 
 ## V1.5 — VR Comfort
 Immersive VR automatically uses independent head look, manual ship movement, 30-degree yaw / 15-degree pitch snap turns with short black transitions, gradual acceleration capped at 36 scene units/s, no inertial drift on stick release, no automatic chase or orbital compensation, and no forced planet-boundary displacement. Orbit rate is 4% of the original exhibition animation during comfort mode (relative periods unchanged), not real time. Warp uses a brief fade. Desktop legacy controls preserved; append `&comfort=1` to preview the comfort profile. Physical Quest testing required.
+
+## V1.6 — Result score
+Centered, ship-local result card in desktop and immersive VR: total score, elapsed time, delivered count, retry and level selection. 1000 points per delivered capsule, 100 per ordered gate, up to 1000 completion time bonus (reference 120/180/240 seconds per difficulty; faster earns more). On crash, only earned progress counts; no completion bonus. Score resets on retry, no leaderboard. Comfort V1.5 unchanged.

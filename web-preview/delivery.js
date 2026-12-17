@@ -1,3 +1,4 @@
+import {raceScore} from './score.js?v=16';
 import {missionFrame,solarPositions,BODY_IDS,BODY_SIZES,DELIVERY_BODY_SCALE} from './solar-world-model.js';
 import {safePoint,safePath,safeStep,clearSegment,clearPoint,routePoint} from './route-planner.js?v=12';
 export const COURSES={
@@ -10,7 +11,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(...a.map((
 export function segmentDistance(a,b,p){const d=sub(b,a),l=d.reduce((s,v)=>s+v*v,0);return dist(mix(a,b,l?clamp(d.reduce((s,v,i)=>s+v*(p[i]-a[i]),0)/l,0,1):0),p)}
 export class Delivery{
  constructor(random=Math.random){this.random=random;this.reset()}
- reset(){Object.assign(this,{phase:'idle',id:null,course:null,time:0,penalty:0,countdown:3,delivered:0,index:0,items:[],hazards:[],pods:[],serial:0,boost:0,shield:0,cooldown:0,cargo:false,releaseTime:0,result:null,last:[0,0,0],dropFrom:null,hits:0,frame:null,orbitalTime:0,epoch:0,warp:null,split:[],slow:0,crashAge:0,crashAt:null,orbitRate:1})}
+ reset(){Object.assign(this,{phase:'idle',id:null,course:null,time:0,penalty:0,countdown:3,delivered:0,index:0,gatesPassed:0,items:[],hazards:[],pods:[],serial:0,boost:0,shield:0,cooldown:0,cargo:false,releaseTime:0,result:null,last:[0,0,0],dropFrom:null,hits:0,frame:null,orbitalTime:0,epoch:0,warp:null,split:[],slow:0,crashAge:0,crashAt:null,orbitRate:1})}
  start(id,epoch=0){if(!COURSES[id])return false;this.reset();this.id=id;this.course={...COURSES[id],radius:BODY_SIZES[BODY_IDS.indexOf(id)]*DELIVERY_BODY_SCALE};this.epoch=epoch;this.orbitalTime=epoch;this.frame=missionFrame(id,this.course.planet,epoch);this.phase='countdown';return true}
  get worldPositions(){if(this.worldCache?.time===this.orbitalTime&&this.worldCache.frame===this.frame)return this.worldCache.positions;const p=solarPositions(this.orbitalTime),positions=Object.fromEntries(BODY_IDS.map(id=>[id,this.frame.transform(p[id])]));this.worldCache={time:this.orbitalTime,frame:this.frame,positions};return positions}
  get bodies(){const p=this.worldPositions;return {earth:p.earth,destination:p[this.id]}}
@@ -28,6 +29,7 @@ export class Delivery{
  get planetPos(){return this.bodies.destination}
  get earthPos(){return this.bodies.earth}
  get elapsed(){return this.time+this.penalty}
+ get score(){return raceScore({delivered:this.delivered,gates:this.gatesPassed,elapsed:this.elapsed,level:this.course?.level,result:this.result})}
  get multiplier(){return (this.boost>0?1.5:1)*(this.slow>0?.55:1)}
  get target(){const path=this.guidance;return path[1]||path[0]||null}
  get pickupPod(){let best=null,near=Infinity;for(const p of this.pods){if(!clearPoint(p.pos,this.spheres))continue;const d=dist(p.pos,this.last);if(d<near){near=d;best=p}}return best}
@@ -51,7 +53,7 @@ export class Delivery{
  if(this.phase==='releasing'){this.releaseTime+=dt;if(this.releaseTime>=2){this.delivered++;this.split.push(this.elapsed);ev.push('delivered');if(this.delivered===2){this.phase='result';this.result='complete';ev.push('complete')}else{this.phase='return';this.index=0;this.items=[];this.hazards=[];ev.push('return');if(this.spawn())ev.push('launch')}}return ev}
  if(this.phase==='pickup'||this.phase==='return'){const hit=this.pods.find(p=>clearPoint(p.pos,this.spheres)&&segmentDistance(sub(prev,oldPods.get(p.id)||p.pos),sub(pos,p.pos),[0,0,0])<= (this.course.level===1?5:3.6));if(hit){this.pods=this.pods.filter(p=>p!==hit);this.cargo=true;this.phase='route';this.buildLeg();ev.push('pickup')}return ev}
  if(['route','drop'].includes(this.phase)){for(let i=0;i<this.hazards.length;i++){const h=this.hazards[i],now=this.hazardPos(h);if(segmentDistance(sub(prev,oldHazards[i]||now),sub(pos,now),[0,0,0])<=h.radius+.65){this.hits++;this.crashAge=0;this.crashAt=[...pos];this.phase='crashing';this.result='crash';this.cargo=false;this.warp=null;this.boost=0;ev.push('crash');return ev}}}
- if(this.phase==='route'&&segmentDistance(sub(prev,prevTarget||this.goal),sub(pos,this.goal),[0,0,0])<=this.course.gateRadius){this.index++;ev.push('gate');if(this.index===this.course.points.length){this.phase='drop';ev.push('dropReady');if(this.course.auto&&this.release()){ev.push('release');return ev}}}
+ if(this.phase==='route'&&segmentDistance(sub(prev,prevTarget||this.goal),sub(pos,this.goal),[0,0,0])<=this.course.gateRadius){this.index++;this.gatesPassed++;ev.push('gate');if(this.index===this.course.points.length){this.phase='drop';ev.push('dropReady');if(this.course.auto&&this.release()){ev.push('release');return ev}}}
  if(this.phase==='drop'&&this.course.auto&&this.release()){ev.push('release');return ev}
  if(this.phase==='route')for(const item of this.items){if(!item.taken&&segmentDistance(prev,pos,this.itemPos(item))<3){item.taken=true;this.power(item.type,ev)}}
  
