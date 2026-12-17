@@ -3,7 +3,7 @@ import {Mission,STATIONS,routeTimes} from './mission.js';
 import {Flight} from './flight.js';
 import {Delivery,COURSES} from './delivery.js?v=15';
 import {DeliveryScene} from './delivery-scene.js?v=15';
-import {ComfortFlight,COMFORT_ORBIT_RATE,COMFORT_LIMIT} from './comfort.js?v=15;
+import {ComfortFlight,COMFORT_ORBIT_RATE,COMFORT_LIMIT} from './comfort.js?v=15';
 import {SolarWorld} from './solar-world.js?v=11';
 import {Navigation,approachPose} from './navigation.js';
 import {makeStation} from './station.js';
