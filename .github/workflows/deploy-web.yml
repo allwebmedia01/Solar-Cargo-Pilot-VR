@@ -34,15 +34,20 @@ jobs:
           python3 - <<'PY'
           import os, subprocess
           from pathlib import Path
-          from urllib.parse import quote
-          host=os.environ.get('FTP_SERVER','')
-          user=os.environ.get('FTP_USERNAME','')
+          from urllib.parse import quote, urlsplit
+          raw=os.environ.get('FTP_SERVER','').strip()
+          user=os.environ.get('FTP_USERNAME','').strip()
           password=os.environ.get('FTP_PASSWORD','')
-          if host.lower()!='ns1.allwebgroup.com' or not user or not password:
-              raise SystemExit('Configure the approved FTPS host and repository secrets first.')
+          if not raw or not user or not password:
+              raise SystemExit('Missing one or more FTP_SERVER, FTP_USERNAME, FTP_PASSWORD secrets.')
+          parsed=urlsplit(raw if '://' in raw else 'ftp://'+raw)
+          host=(parsed.hostname or '').lower().rstrip('.')
+          if host!='ns1.allwebgroup.com' or parsed.scheme not in ('ftp','ftps') or parsed.port not in (None,21) or parsed.username or parsed.password or parsed.path not in ('','/') or parsed.query or parsed.fragment:
+              raise SystemExit('FTP_SERVER format or host mismatch: use ns1.allwebgroup.com (explicit FTPS port 21).')
+          print('Approved FTPS host and credentials are configured.')
           root=Path('web-preview')
           base='ftp://'+host+'/public_html/solar-cargo-pilot-vr/'
-          for p in sorted(root.rglob('*')):
+          for p in sorted(root.rglob('*'), key=lambda p: (p.name == 'index.html', str(p))):
               if not p.is_file(): continue
               relative=p.relative_to(root).as_posix()
               r=subprocess.run(['curl','--silent','--show-error','--fail','--ssl-reqd','--ftp-create-dirs','--connect-timeout','15','--max-time','90','--user',user+':'+password,'--upload-file',str(p),base+quote(relative)],capture_output=True)
@@ -51,4 +56,5 @@ jobs:
           PY
       - name: Verify public preview
         run: |
-          curl --fail --silent --show-error https://media.allwebgroup.com/solar-cargo-pilot-vr/ | grep -q 'game.js?v=09'
+          curl --fail --silent --show-error --retry 3 --retry-all-errors 'https://media.allwebgroup.com/solar-cargo-pilot-vr/?v=09' -o /tmp/cargo-preview.html
+          grep -q 'game.js?v=09' /tmp/cargo-preview.html
