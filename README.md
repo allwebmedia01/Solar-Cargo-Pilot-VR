@@ -47,3 +47,6 @@ Shared 3D sphere clearance for all ten bodies (including Saturn rings). Route se
 
 ## V1.3 — Contact pickup and crash
 Capsule contact collects cargo without a button. Moving obstacle contact destroys the ship; swept relative collision checks apply during route and drop. Timer freezes, brief low-flash particle explosion, game-over and retry. Easy retains its obstacle-free training route. Random items now grant speed or warp only; shield removed so collisions are always fatal. Celestial boundary protection unchanged.
+
+## V1.4 — Single cargo beacon
+Exactly one persistent capsule per delivery round. First launch after countdown; second only after first delivery. No periodic spawning or expiry. Gold pulsing world-space beacon follows capsule, gold radar marker and launch cue; beacon disappears on pickup. Capsule continues drifting with collision-safe movement. All V1.3 crash rules retained.
