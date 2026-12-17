@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {Mission,STATIONS} from './mission.mjs';
+import {Mission,STATIONS} from './mission.js';
 const $=id=>document.getElementById(id), mission=new Mission();
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');renderer.xr.setFramebufferScaleFactor(1);$('space').append(renderer.domElement);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(63,innerWidth/innerHeight,.04,400),rig=new T.Group();scene.add(rig);rig.add(camera);camera.position.set(0,0,0);

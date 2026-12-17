@@ -1,0 +1,44 @@
+name: Deploy Solar Cargo Web (FTPS)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate
+        run: |
+          npm test
+          node --check web-preview/game.js
+      - name: Upload dedicated exhibition folder
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from urllib.parse import quote
+          host=os.environ.get('FTP_SERVER','')
+          user=os.environ.get('FTP_USERNAME','')
+          password=os.environ.get('FTP_PASSWORD','')
+          if host.lower()!='ns1.allwebgroup.com' or not user or not password:
+              raise SystemExit('Configure the approved FTPS host and repository secrets first.')
+          root=Path('web-preview')
+          base='ftp://'+host+'/public_html/solar-cargo-pilot-vr/'
+          for p in sorted(root.rglob('*')):
+              if not p.is_file(): continue
+              relative=p.relative_to(root).as_posix()
+              r=subprocess.run(['curl','--silent','--show-error','--fail','--ssl-reqd','--ftp-create-dirs','--connect-timeout','15','--max-time','90','--user',user+':'+password,'--upload-file',str(p),base+quote(relative)],capture_output=True)
+              if r.returncode: raise SystemExit('FTPS upload failed for '+relative+' (code '+str(r.returncode)+')')
+              print('Uploaded '+relative)
+          PY
+      - name: Verify public preview
+        run: |
+          curl --fail --silent --show-error https://media.allwebgroup.com/solar-cargo-pilot-vr/ | grep -q 'Solar Cargo Pilot VR'
