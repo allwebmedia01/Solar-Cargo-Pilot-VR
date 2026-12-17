@@ -1,6 +1,13 @@
 name: Deploy Solar Cargo Web (FTPS)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web-preview/**'
+      - 'tests/**'
+      - '.github/workflows/deploy-web.yml'
+      - 'package.json'
 permissions:
   contents: read
 jobs:
@@ -15,6 +22,9 @@ jobs:
         run: |
           npm test
           node --check web-preview/game.js
+          node --check web-preview/navigation.js
+          node --check web-preview/station.js
+          node --check web-preview/cabin.js
       - name: Upload dedicated exhibition folder
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -41,4 +51,4 @@ jobs:
           PY
       - name: Verify public preview
         run: |
-          curl --fail --silent --show-error https://media.allwebgroup.com/solar-cargo-pilot-vr/ | grep -q 'Solar Cargo Pilot VR'
+          curl --fail --silent --show-error https://media.allwebgroup.com/solar-cargo-pilot-vr/ | grep -q 'game.js?v=04'

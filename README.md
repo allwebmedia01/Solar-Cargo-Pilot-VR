@@ -6,3 +6,17 @@ Run: npm test; npm start; http://localhost:4177. WebXR requires HTTPS or localho
 Planet textures: Solar System Scope, CC BY 4.0 (https://www.solarsystemscope.com/textures/); star map NASA GSFC; Three.js MIT; Sarabun OFL; assets reused from local Space-Mission-VR. Institution logo from source project. No voice recording yet.
 ## V0.2 cockpit panorama
 Five 2:1 cockpit texture slots, live window alpha cutout, fixed inside-facing shell, selectable on desktop and VR start menu. Desktop drag now supports full yaw and near-vertical pitch. A procedural 360 room is the fallback. Extract the separately supplied cockpit asset pack into this repository before publishing to load the five generated textures by default. This is a monoscopic panorama; it does not provide true 6DoF interior geometry.
+
+## V0.3 — Flight & Cargo
+- Quick mission: 3 minutes, 6 cargo capsules; full A/B: 7 minutes, 20 capsules, all 10 unique destinations. Return to Earth counts as the final visit.
+- Flight starts with autopilot for accessibility. Move arrow keys or left VR thumbstick to disengage; W/S or right thumbstick change speed. Center the docking ring and keep speed at or below 80%. Click the assist panel (or press A) to recover. No forced camera rotation or translation in VR.
+- C changes cabin, mouse drag looks around, click/trigger selects. Reset clears session. Optional quiet synthesized feedback, no external audio. `solar-cargo-voice` events expose start/collect/departure/arrival/timeout/reset for future prerecorded Thai VO.
+- Only cockpit-01.png is presently bundled; slots 02–05 accept either PNG or WebP and use the 3D fallback when absent. Monoscopic panorama remains a visual approximation.
+- Run `npm test` and `node --check web-preview/game.js` before deploying. FTPS workflow validates the project before upload; see V0.4. Physical Quest performance and comfort need onsite testing.
+
+## V0.4 — Free flight and orbital stations
+- Real rig translation: cockpit, UI and cargo move with the player; stars/planets/stations are world-fixed. WASD or arrows move in the viewing plane, Q/E or Shift/Space descend/ascend; left VR stick translates, right VR stick changes height. Use the speed slider (0.8–3.2 scene units/s). R or recenter returns to the origin. Free flight has no timer; change destinations using the in-world controls.
+- During timed transit, steer with arrows or A/D and Q/E, adjust throttle with W/S; F toggles assistance. On VR, left stick aligns the ship, right stick adjusts throttle. The station is fixed and the ship approaches it with no forced camera rotation. Assistance preference persists between legs.
+- Procedural 3D stations, radar, mandatory cargo scan, and 3D cabin fallback colors. Real orbital scale and the stations are fictionalized. Recorded Thai VO and physical headset checks remain pending. Four custom panoramic cabin textures are not bundled; their procedural fallback is usable.
+
+- `ห้อง 3D` switches directly to geometric cockpit rather than a static panorama. Landing retains the final rig position. Desktop speed and cabin selectors release focus after changes. Deployment runs only for this game's web changes on main (manual dispatch retained), and still uses the existing approved FTPS destination and validation.

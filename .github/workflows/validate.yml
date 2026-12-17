@@ -1,0 +1,17 @@
+name: Validate Solar Cargo
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check web-preview/game.js && node --check web-preview/cabin.js && node --check web-preview/flight.js && node --check web-preview/navigation.js && node --check web-preview/station.js
