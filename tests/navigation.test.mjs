@@ -6,3 +6,5 @@ test('docking translates the rig while destination stays fixed',()=>{const fligh
 
 test('forward follows yaw and pitch of the ship',()=>{const n=new Navigation();n.setOrientation(Math.PI/2,Math.PI/4);n.update(.1,{z:1});assert(n.x<-.1&&n.y>.1);assert(Math.abs(n.z)<1e-9);n.reset();n.setOrientation(0,-Math.PI/4);n.update(.1,{z:1});assert(n.y<-.1&&n.z<-.1)});
 test('turning does not move the pilot; reset restores attitude',()=>{const n=new Navigation();n.turn(.1,1,-1);assert(n.yaw>0&&n.pitch<0);assert.deepEqual([n.x,n.y,n.z],[0,0,0]);n.setOrientation(Math.PI,1);assert.equal(n.facingDock,false);n.reset();assert.equal(n.facingDock,true)});
+
+test('delivery course allows long-distance actual flight',()=>{const n=new Navigation();n.setCourse(250,10);for(let i=0;i<150;i++)n.update(.1,{z:1});assert(n.z<-100);n.reset();assert.equal(n.maxSpeed,3.2)});

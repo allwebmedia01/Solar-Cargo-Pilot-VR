@@ -29,3 +29,6 @@ Compact ship-local controls moved below and to the sides of the central sightlin
 
 ## V0.7 — Seven selectable cockpits
 Six new RGBA 2:1 cockpit textures bundled as optimized WebP (02–07), with the original PNG retained as 01. Default 02 Orbital Explorer. Per-asset pitch correction centers the forward window. Panorama alpha reveals the live scene; the 3D room and manual image import remain supported. The generated images are monoscopic artwork, not verified seamless or stereoscopic full-sphere captures.
+
+## V0.8 — Earth cargo flight
+Main menu now offers Moon, Mars and Venus delivery missions. Fly to the launched capsule, fly through ordered rings, avoid moving rocks, collect star/shield/boost, then release within the gold ring (Enter/Space or dashboard/VR trigger). Forward follows ship orientation; F optionally steers toward the next target but does not move the ship. Three hull points, score, countdown, retry and free flight. Route distances, launch/delivery and hazards are fictional compressed gameplay; prerecorded VO can subscribe to solar-cargo-voice launch/pickup/gate/hit/release/complete events. No surface landing simulation; capsule travels toward the visible destination. Quest testing pending.
