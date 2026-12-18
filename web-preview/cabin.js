@@ -2,7 +2,7 @@ import * as T from 'three';
 export const CABINS=["Pilot Seat (Original)","Orbital Explorer","Cargo Freighter","Flagship Command","Interceptor","Science Shuttle","Deep Space Expedition"];
 export const DEFAULT_CABIN=1;
 // Align each generated windshield with the seated pilot's neutral forward direction.
-const TILTS=[0,-24,-13,-21,-30,-22,-15].map(deg=>deg*Math.PI/180);
+const TILTS=[-14,-24,-13,-21,-30,-22,-15].map(deg=>deg*Math.PI/180);
 export function createCabin(scene,fallback,notify=()=>{}){
  const variants=[0x1a293a,0x25394b,0x3a332a,0x373026,0x411f23,0x213c36,0x302541];const baseMaterials=new Map();fallback.traverse(o=>{if(o.material?.isMeshStandardMaterial&&!baseMaterials.has(o.material))baseMaterials.set(o.material,o.material.color.clone())});function styleFallback(i){for(const [mat,original] of baseMaterials){mat.color.copy(original);if(i)mat.color.lerp(new T.Color(variants[i]),.58)}}
  const geo=new T.SphereGeometry(8,64,40);geo.scale(-1,1,1);
