@@ -5,7 +5,7 @@ import {makeSolarAtmosphere,updateSolarAtmosphere} from './solar-atmosphere.js';
 import {createVisualQuality} from './visual-quality.js';
 import {BODY_IDS,BODY_TEXTURES,BODY_SIZES,BODY_SCALE,DELIVERY_BODY_SCALE,WORLD_SCALE,ORBIT_SPEED,EPOCH_ANGLES,solarPositions} from './solar-world-model.js?v=2';
 export class SolarWorld{
- constructor(parent,tex,frame=null,{destination=null,destinationRadius=null,orbits=true}={}){
+ constructor(parent,tex,frame=null,{destination=null,destinationRadius=null,orbits=false}={}){
   this.root=new T.Group();parent.add(this.root);this.frame=frame;this.time=0;this.bodies={};this.paths=[];this.quality=createVisualQuality();this.sphere=new T.SphereGeometry(1,48,32);this.farSphere=new T.SphereGeometry(1,24,16);this.sunLight=new T.PointLight(0xffe7c3,2.1,0,0);this.root.add(this.sunLight);
   const scale=frame?.scale||1;
   BODY_IDS.forEach((id,i)=>{const group=new T.Group(),axis=new T.Group();group.add(axis);axis.rotation.z=TILT[i]*Math.PI/180;this.root.add(group);

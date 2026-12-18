@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {models,cloneModel} from './real-models.js?v=3';
-import {SolarWorld} from './solar-world.js?v=13';
+import {SolarWorld} from './solar-world.js?v=14';
 import {makeAsteroid} from './asteroid.js?v=1';
 const mat=color=>new T.MeshBasicMaterial({color}),vec=p=>new T.Vector3(...p);
 function mesh(g,geo,m,p=[0,0,0]){const o=new T.Mesh(geo,m);o.position.set(...p);g.add(o);return o}
