@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {Mission,STATIONS,routeTimes} from './mission.js';
 import {Flight} from './flight.js';
-import {Delivery,COURSES,EARTH_RADIUS_KM,JUPITER_RADIUS_KM} from './delivery.js?v=29';
+import {Delivery,COURSES,EARTH_RADIUS_KM,JUPITER_RADIUS_KM} from './delivery.js?v=30';
 import {DeliveryScene} from './delivery-scene.js?v=23';
 import {makeAsteroid} from './asteroid.js?v=1';
 import {ORBIT_SPREAD_LEVELS,setOrbitSpread} from './orbit-spread.js';
@@ -168,7 +168,7 @@ function vrBriefing(d){const id=d.id,c=COURSES[id],CW=1.1,CH=.8;
  cardPanel({x:0,y:.2,w:CW,h:CH,draw:(ctx,W,H)=>{cardBg(ctx,W,H,false);drawPlanet(ctx,id,115,125,id==='saturn'?42:Math.max(34,Math.min(60,70*Math.sqrt(c.radiusKm/JUPITER_RADIUS_KM)*1.4)));ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#8fb4c8';ctx.font='600 30px Sarabun, sans-serif';ctx.fillText('ภารกิจ',200,92);ctx.fillStyle='#eefaff';ctx.font='bold 66px Sarabun, sans-serif';ctx.fillText('ส่งสัมภาระไป'+c.name,200,152,W-240);
   const stats=[['ระยะจากโลก',formatKm(c.km)],['แสงเดินทาง',formatLight(c.km)],['เป้าหมายเวลา',clockText(d.par)],['ความยาก','●'.repeat(c.level)+'○'.repeat(3-c.level)]],gap=14,sw=(W-80-gap*3)/4;
   stats.forEach(([k,v],i)=>{const x=40+i*(sw+gap);ctx.fillStyle='#0b2233';ctx.strokeStyle='#244358';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,225,sw,135,20);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#7f9db1';ctx.font='28px Sarabun, sans-serif';ctx.fillText(k,x+sw/2,257,sw-20);ctx.fillStyle='#eefaff';ctx.font='bold 40px Sarabun, sans-serif';const ls=wrapLines(ctx,v,sw-24).slice(0,2);ls.forEach((l,j)=>ctx.fillText(l,x+sw/2,(ls.length>1?312:318)+j*44-(ls.length>1?14:0),sw-20))});
-  ctx.textAlign='left';ctx.fillStyle='#c3d7e6';ctx.font='36px Sarabun, sans-serif';['1. เก็บแคปซูลสีทองข้างโลก','2. บินตามเส้นฟ้าตรงไปยังดาว แล้วปล่อยเมื่อถึงวงสีทอง','3. ส่งให้ครบ 2 ครั้ง · บินเร็วกินพลังงานมากกว่า'].forEach((t,i)=>ctx.fillText(t,50,420+i*54,W-100));
+  ctx.textAlign='left';ctx.fillStyle='#c3d7e6';ctx.font='36px Sarabun, sans-serif';['1. เก็บแคปซูลสีทองข้างโลก','2. บินตามเส้นฟ้าตรงไปยังดาว ถึงวงสีทองแล้วระบบปล่อยให้เอง','3. ส่งให้ครบ 2 ครั้ง · บินเร็วกินพลังงานมากกว่า'].forEach((t,i)=>ctx.fillText(t,50,420+i*54,W-100));
   const bw=(W-80-24)/2,by=578,bh=100,g=ctx.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'#36a9cc');g.addColorStop(1,'#1c6c8d');ctx.fillStyle=g;ctx.strokeStyle='#7fd3ee';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(40,by,bw,bh,26);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(7,20,36,.9)';ctx.strokeStyle='#3b6076';ctx.beginPath();ctx.roundRect(40+bw+24,by,bw,bh,26);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 48px Sarabun, sans-serif';ctx.fillText('เริ่มภารกิจ',40+bw/2,by+bh/2+2);ctx.fillStyle='#eefaff';ctx.fillText('เปลี่ยนดาว',40+bw+24+bw/2,by+bh/2+2)}});
  const Hh=1024*CH/CW,px=px_=>(px_-512)/1024*CW,py=p=>.2-(p-Hh/2)/Hh*CH,bw=(1024-80-24)/2;
  cardPanel({x:px(40+bw/2),y:py(628),w:bw/1024*CW,h:100/Hh*CH,action:beginMission,draw:()=>{}});cardPanel({x:px(40+bw+24+bw/2),y:py(628),w:bw/1024*CW,h:100/Hh*CH,action:reset,draw:()=>{}})}

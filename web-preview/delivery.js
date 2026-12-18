@@ -6,12 +6,12 @@ const ONE=[[0,0,0]];
 export const COURSES={
  moon:{name:'ดวงจันทร์',label:'EASY',level:1,km:363300,points:ONE,planet:[0,-5,-122],gateRadius:7,auto:true,assist:true,speed:24,maxSpeed:130},
  venus:{name:'ดาวศุกร์',label:'EASY',level:1,km:38200000,points:ONE,planet:[0,-5,-185],gateRadius:7,auto:true,assist:true,speed:26,maxSpeed:130},
- mars:{name:'ดาวอังคาร',label:'NORMAL',level:2,km:54600000,points:ONE,planet:[0,-5,-250],gateRadius:5,auto:false,assist:false,speed:28,maxSpeed:100},
- mercury:{name:'ดาวพุธ',label:'NORMAL',level:2,km:77300000,points:ONE,planet:[0,-5,-300],gateRadius:5,auto:false,assist:false,speed:28,maxSpeed:100},
- jupiter:{name:'ดาวพฤหัสบดี',label:'NORMAL',level:2,km:588000000,points:ONE,planet:[0,-12,-350],gateRadius:5,auto:false,assist:false,station:true,speed:30,maxSpeed:110},
- saturn:{name:'ดาวเสาร์',label:'HARD',level:3,km:1195000000,points:ONE,planet:[0,-15,-405],gateRadius:4,auto:false,assist:false,station:true,speed:32,maxSpeed:115},
- uranus:{name:'ดาวยูเรนัส',label:'HARD',level:3,km:2580000000,points:ONE,planet:[0,-15,-450],gateRadius:4,auto:false,assist:false,station:true,speed:32,maxSpeed:115},
- neptune:{name:'ดาวเนปจูน',label:'HARD',level:3,km:4300000000,points:ONE,planet:[0,-15,-500],gateRadius:4,auto:false,assist:false,station:true,speed:34,maxSpeed:120}
+ mars:{name:'ดาวอังคาร',label:'NORMAL',level:2,km:54600000,points:ONE,planet:[0,-5,-250],gateRadius:5,auto:true,assist:false,speed:28,maxSpeed:100},
+ mercury:{name:'ดาวพุธ',label:'NORMAL',level:2,km:77300000,points:ONE,planet:[0,-5,-300],gateRadius:5,auto:true,assist:false,speed:28,maxSpeed:100},
+ jupiter:{name:'ดาวพฤหัสบดี',label:'NORMAL',level:2,km:588000000,points:ONE,planet:[0,-12,-350],gateRadius:5,auto:true,assist:false,station:true,speed:30,maxSpeed:110},
+ saturn:{name:'ดาวเสาร์',label:'HARD',level:3,km:1195000000,points:ONE,planet:[0,-15,-405],gateRadius:4,auto:true,assist:false,station:true,speed:32,maxSpeed:115},
+ uranus:{name:'ดาวยูเรนัส',label:'HARD',level:3,km:2580000000,points:ONE,planet:[0,-15,-450],gateRadius:4,auto:true,assist:false,station:true,speed:32,maxSpeed:115},
+ neptune:{name:'ดาวเนปจูน',label:'HARD',level:3,km:4300000000,points:ONE,planet:[0,-15,-500],gateRadius:4,auto:true,assist:false,station:true,speed:34,maxSpeed:120}
 };
 // Energy: cost per game unit flown grows with speed (1.0 at SPEED_REF). Budget = ideal distance x margin.
 export const SPEED_REF=45,ENERGY_MARGIN=[3,2,1.75],PAR_SPEED=110,PAR_BASE=4;
