@@ -38,12 +38,12 @@ export class ThrusterVFX{
  update(dt,level,boost=false,reverse=0){
   dt=Math.min(.05,Math.max(0,dt));const pos=this.points.geometry.attributes.position,ages=this.points.geometry.attributes.aAge,sizes=this.points.geometry.attributes.aSize;
   for(let i=0;i<this.capacity;i++){
-   const p=this.particles[i];if(p.age<p.life){p.age=Math.min(p.life,p.age+dt);p.position.addScaledVector(p.velocity,dt);p.velocity.multiplyScalar(Math.exp(-dt*1.6));}
+   const p=this.particles[i];if(p.age<p.life){p.age=Math.min(p.life,p.age+dt);p.position.addScaledVector(p.velocity,dt);p.velocity.multiplyScalar(Math.exp(-dt*2.2));}
    const k=p.age>=p.life?1:p.age/p.life;pos.setXYZ(i,p.age>=p.life?0:p.position.x,p.age>=p.life?0:p.position.y,p.age>=p.life?0:p.position.z);ages.setX(i,k);sizes.setX(i,p.size*(.5+1.9*Math.sqrt(k)));
   }
   if(reverse>.05){
    this.emission+=dt*(14+reverse*18);this.fwd.set(0,0,-1);this.side.set(1,0,0);
-   while(this.emission>=1){this.emission-=1;const s=this.offsets[this.cursor%2];this.emitter.set(s*.98,-.34,-1.6);const p=this.particles[this.cursor%this.capacity];p.age=0;p.life=.7+Math.random()*.6;p.size=.26+Math.random()*.16;p.position.copy(this.emitter);p.velocity.copy(this.fwd).multiplyScalar(2.2+Math.random()*1.4+reverse*1.2).addScaledVector(this.side,s*(.35+Math.random()*.7));p.velocity.y+=(Math.random()-.5)*.5;this.cursor++}
+   while(this.emission>=1){this.emission-=1;const s=this.offsets[this.cursor%2];this.emitter.set(s*.7,-.46,-1.15);const p=this.particles[this.cursor%this.capacity];p.age=0;p.life=.7+Math.random()*.6;p.size=.15+Math.random()*.09;p.position.copy(this.emitter);p.velocity.copy(this.fwd).multiplyScalar(.9+Math.random()*.7+reverse*.6).addScaledVector(this.side,s*(.1+Math.random()*.25));p.velocity.y+=(Math.random()-.5)*.2;this.cursor++}
   }
   pos.needsUpdate=true;ages.needsUpdate=true;sizes.needsUpdate=true;
  }

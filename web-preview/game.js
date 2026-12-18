@@ -11,13 +11,13 @@ import {SolarWorld} from './solar-world.js?v=12';
 import {makeNightLights} from './planetary-environment.js';
 import {Navigation,approachPose} from './navigation.js';
 import {makeStation} from './station.js?v=2';
-import {ThrusterVFX} from './thruster-fx.js?v=8';
+import {ThrusterVFX} from './thruster-fx.js?v=9';
 import {createVisualQuality} from './visual-quality.js';
 import {HUD,hudScale} from './hud.js';
 import {starCard,gradeAnswer} from './debrief.js?v=17';
 import {SCORE_MAX} from './score.js?v=17';
 import {formatKm,formatLight} from './units.js?v=17';
-import {CABINS,DEFAULT_CABIN,createCabin} from './cabin.js?v=07';
+import {CABINS,DEFAULT_CABIN,createCabin} from './cabin.js?v=08';
 import {GameAudio,MUSIC_TRACKS} from './audio.js?v=25';
 import {Intercom} from './intercom.js?v=6';
 import {pickQuiz,gradeQuiz,QUIZ_REFUEL,QUIZ_RETRY,QUIZ_MAX} from './quiz.js?v=1';
@@ -392,6 +392,7 @@ renderer.setAnimationLoop(t=>{
   const playing=mission.phase==='delivery'&&['pickup','route','return','drop'].includes(delivery.phase);let rock=null;if(playing&&deliveryScene?.rocks?.length){let best=1e9;for(const o of deliveryScene.rocks){const dd=o.position.distanceTo(rig.position)-(o.scale.x||1);if(dd<best){best=dd;rock={x:o.position.x,y:o.position.y,z:o.position.z,dist:Math.max(0,dd)}}}}
   shipSfx.update(dt,{energy:delivery.energyRatio??1,playing,rock,zoneNear:zone.out?0:zone.near||0})}shipBank+=(T.MathUtils.clamp(shipBankInput,-1,1)*.26-shipBank)*(1-Math.exp(-dt*4.5));applyOrientation();thrusterFX.update(dt,engineLevel,boosting,reverseLevel);shadowQuality.update(t,sun,true);renderer.render(scene,camera)
 });
+
 
 
 
