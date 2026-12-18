@@ -85,3 +85,8 @@ Desktop/mobile: DOM prompt ("รับแคปซูล / ส่งแคปซ
 
 ## V2.4 — Energy recharge quiz
 When energy drops below 25% (and again below 10%, max 2 per mission) the game pauses and asks an easy 3-choice question with a guide hint (`web-preview/quiz.js`, 14 questions). Correct = +30% energy; a wrong first try allows one retry for +15%; "ไว้ก่อน" skips. Keys 1-3 answer on desktop, 3D panels in VR. Time, energy drain and orbits are held while the quiz is open.
+
+## V2.5 — VR menu and briefing parity
+In VR the menu is now drawn as 3D canvas cards: centre logo and name, true-scale planet discs with layered Saturn rings, size-vs-Earth line, cabin picker (< >) and the welcome voice on entering VR. Choosing a planet opens a 3D mission briefing (distance, light time, target time, difficulty, 3 steps) with Start / Change planet; the guide voice and free-fly overview start after Start. Localhost-only `cargoPreviewVR('menu'|'brief')` draws these panels on desktop for checking.
+
+V2.5 (cont.): the in-flight HUD (distance, route, energy bar, centre brand), mission prompt, countdown ring, intro "skip" card, result card (score, 3 stat bars, tip), star card with answer states, and the energy quiz are now drawn as DOM-styled 3D canvas panels in VR. `cargoPreviewVR('hud'|'prompt'|'count'|'intro'|'result'|'card'|'answered'|'quiz')` previews them on localhost. Not mirrored on purpose: the top-right header buttons (help, settings, fullscreen, back).
