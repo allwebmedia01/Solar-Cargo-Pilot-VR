@@ -18,7 +18,7 @@ import {starCard,gradeAnswer} from './debrief.js?v=17';
 import {SCORE_MAX} from './score.js?v=17';
 import {formatKm,formatLight} from './units.js?v=17';
 import {CABINS,DEFAULT_CABIN,createCabin} from './cabin.js?v=09';
-import {GameAudio,MUSIC_TRACKS} from './audio.js?v=26';
+import {GameAudio,MUSIC_TRACKS} from './audio.js?v=27';
 import {Intercom} from './intercom.js?v=7';
 import {pickQuiz,gradeQuiz,QUIZ_REFUEL,QUIZ_RETRY,QUIZ_MAX} from './quiz.js?v=1';
 const $=id=>document.getElementById(id), mission=new Mission(), flight=new Flight(), nav=new Navigation(), delivery=new Delivery();
