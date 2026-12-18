@@ -7,9 +7,9 @@
 // Everything routes through GameAudio.sfxGain so master mute / limiter still apply.
 export const AMBIENT_LEVELS=[0,.5,1,1.6],AMBIENT_LABELS=['ปิด','เบา','กลาง','ดัง'];
 export class ShipSfx{
- constructor(audio){this.audio=audio;this.ready=false;this.level=2;this.rockTimer=0;this.lowTimer=0;this.blipTimer=3;this.lastRock=null;this.boostWas=false;
-  try{const v=localStorage.getItem('scp-ambient');if(v!==null&&AMBIENT_LEVELS[Number(v)]!==undefined)this.level=Number(v)}catch{}}
- setLevel(n){this.level=((n%4)+4)%4;try{localStorage.setItem('scp-ambient',String(this.level))}catch{}if(this.ready)this.bus.gain.setTargetAtTime(AMBIENT_LEVELS[this.level],this.ctx.currentTime,.2)}
+ constructor(audio){this.audio=audio;this.ready=false;this.level=0;this.rockTimer=0;this.lowTimer=0;this.blipTimer=3;this.lastRock=null;this.boostWas=false;
+  try{const v=localStorage.getItem('scp-ambient2');if(v!==null&&AMBIENT_LEVELS[Number(v)]!==undefined)this.level=Number(v)}catch{}}
+ setLevel(n){this.level=((n%4)+4)%4;try{localStorage.setItem('scp-ambient2',String(this.level))}catch{}if(this.ready)this.bus.gain.setTargetAtTime(AMBIENT_LEVELS[this.level],this.ctx.currentTime,.2)}
  init(){const a=this.audio,ctx=a.context;if(this.ready||!ctx||!a.sfxGain)return this.ready;this.ctx=ctx;
   this.bus=ctx.createGain();this.bus.gain.value=AMBIENT_LEVELS[this.level];this.bus.connect(a.sfxGain);
   // cabin reverb: short, dense, slightly metallic

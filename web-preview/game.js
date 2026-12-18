@@ -5,7 +5,7 @@ import {Delivery,COURSES,EARTH_RADIUS_KM,JUPITER_RADIUS_KM} from './delivery.js?
 import {DeliveryScene} from './delivery-scene.js?v=19';
 import {makeAsteroid} from './asteroid.js?v=1';
 import {ORBIT_SPREAD_LEVELS,setOrbitSpread} from './orbit-spread.js';
-import {ShipSfx,AMBIENT_LABELS} from './ship-sfx.js?v=2';
+import {ShipSfx,AMBIENT_LABELS} from './ship-sfx.js?v=3';
 import {ComfortFlight,COMFORT_ORBIT_RATE,DESKTOP_ORBIT_RATE,COMFORT_LIMIT} from './comfort.js?v=17';
 import {SolarWorld} from './solar-world.js?v=12';
 import {makeNightLights} from './planetary-environment.js';
