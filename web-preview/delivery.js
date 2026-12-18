@@ -1,5 +1,5 @@
 import {raceScore} from './score.js?v=17';
-import {missionFrame,solarPositions,BODY_IDS,BODY_SIZES,DELIVERY_BODY_SCALE} from './solar-world-model.js';
+import {missionFrame,solarPositions,BODY_IDS,BODY_SIZES,DELIVERY_BODY_SCALE} from './solar-world-model.js?v=2';
 import {safePoint,safePath,safeStep,clearSegment,clearPoint,routePoint} from './route-planner.js?v=12';
 // One straight leg per delivery. km = approximate closest distance from Earth (moon: mean perigee).
 const ONE=[[0,0,0]];
