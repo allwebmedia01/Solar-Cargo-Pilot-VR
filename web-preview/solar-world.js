@@ -23,7 +23,7 @@ export class SolarWorld{
  }
  map(p){return this.frame?this.frame.transform(p):p}
  update(time,viewer=null){this.time=time;const positions=solarPositions(time),sun=this.map(positions.sun);this.sunLight.position.set(...sun);
-  BODY_IDS.forEach((id,i)=>{const o=this.bodies[id];o.group.position.set(...this.map(positions[id]));o.m.rotation.y=i===4?lunarFacing(advance(4,EPOCH_ANGLES[4],time,ORBIT_SPEED,false)):time*ORBIT_SPEED*rotationRate(i);if(viewer)o.m.geometry=o.group.position.distanceTo(viewer)>Math.max(30,o.radius*30)?this.farSphere:this.sphere});
+  BODY_IDS.forEach((id,i)=>{const o=this.bodies[id];o.group.position.set(...this.map(positions[id]));o.m.rotation.y=i===4?lunarFacing(advance(4,EPOCH_ANGLES[4],time,ORBIT_SPEED,false)):time*ORBIT_SPEED*rotationRate(i);if(id==="earth"&&this.night)this.night.rotation.y=o.m.rotation.y;if(viewer)o.m.geometry=o.group.position.distanceTo(viewer)>Math.max(30,o.radius*30)?this.farSphere:this.sphere});
   if(this.clouds)this.clouds.rotation.y=time*.012;if(this.night)this.night.material.uniforms.sunDir.value.copy(this.sunLight.position).sub(this.bodies.earth.group.position).normalize();
   updateSolarAtmosphere(this.corona,time);this.paths.forEach(({i,line})=>{line.position.set(...this.map(i===4?positions.earth:positions.sun));line.rotation.y=0;line.scale.setScalar(1)});
   this.belts.forEach(o=>{o.position.set(...sun);o.rotation.y=0;o.scale.setScalar(1)});
