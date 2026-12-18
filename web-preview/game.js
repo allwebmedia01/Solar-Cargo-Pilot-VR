@@ -5,7 +5,7 @@ import {Delivery,COURSES,EARTH_RADIUS_KM,JUPITER_RADIUS_KM} from './delivery.js?
 import {DeliveryScene} from './delivery-scene.js?v=22';
 import {makeAsteroid} from './asteroid.js?v=1';
 import {ORBIT_SPREAD_LEVELS,setOrbitSpread} from './orbit-spread.js';
-import {ShipSfx,AMBIENT_LABELS} from './ship-sfx.js?v=5';
+import {ShipSfx,AMBIENT_LABELS} from './ship-sfx.js?v=6';
 import {ComfortFlight,COMFORT_ORBIT_RATE,DESKTOP_ORBIT_RATE,COMFORT_LIMIT} from './comfort.js?v=17';
 import {SolarWorld} from './solar-world.js?v=12';
 import {makeNightLights} from './planetary-environment.js';
@@ -18,7 +18,7 @@ import {starCard,gradeAnswer} from './debrief.js?v=17';
 import {SCORE_MAX} from './score.js?v=17';
 import {formatKm,formatLight} from './units.js?v=17';
 import {CABINS,DEFAULT_CABIN,createCabin} from './cabin.js?v=07';
-import {GameAudio,MUSIC_TRACKS} from './audio.js?v=24';
+import {GameAudio,MUSIC_TRACKS} from './audio.js?v=25';
 import {Intercom} from './intercom.js?v=6';
 import {pickQuiz,gradeQuiz,QUIZ_REFUEL,QUIZ_RETRY,QUIZ_MAX} from './quiz.js?v=1';
 const $=id=>document.getElementById(id), mission=new Mission(), flight=new Flight(), nav=new Navigation(), delivery=new Delivery();
@@ -117,7 +117,7 @@ function refresh(){
  }
 }
 function endDelivery(){intercom.stop();if(delivery)delivery.intro=false;if(delivery.course)solarTime=delivery.orbitalTime;if(deliveryScene){deliveryScene.dispose();deliveryScene=null}delivery.reset();activeStation=null;deliveryStatus=null;deliveryRadar=null;deliveryAssist=false}
-var debrief=null;function startDelivery(id,quick=false){debrief=null;resultKey=null;if(solarOverview){solarOverview.dispose();solarOverview=null}endDelivery();mission.reset();mission.phase='delivery';flight.reset();homePose();clear(world);planet=null;ring=null;beacon=null;activeStation=null;delivery.start(id,solarTime);delivery.orbitRate=comfortable()?COMFORT_ORBIT_RATE:DESKTOP_ORBIT_RATE;deliveryAssist=!comfortable()&&delivery.course.assist;comfortFlight.reset();blink=null;fadeSphere.visible=false;thrust=0;nav.setCourse(20000,delivery.course.speed);nav.bounds={x:[-20000,20000],y:[-20000,20000],z:[-20000,20000]};nav.maxSpeed=comfortable()?COMFORT_LIMIT:delivery.course.maxSpeed;nav.setSpeed(comfortable()?16:delivery.course.speed);if(comfortable()){[nav.x,nav.y,nav.z]=delivery.safeMotion([0,0,0],[0,0,0]);delivery.last=[nav.x,nav.y,nav.z];rig.position.set(nav.x,nav.y,nav.z)}$('speed').max=String(nav.maxSpeed);$('speed').value=String(nav.speed);$('settingsPanel').hidden=true;deliveryScene=new DeliveryScene(scene,delivery,STATIONS,tex);deliveryReady=false;deliveryHudAt=0;cue('ok');announce('countdown',{destination:id});delivery.intro=false;introHome=[nav.x,nav.y,nav.z];if(!quick){delivery.armed=false;if(renderer.xr.isPresenting)vrBrief=true;else showBriefing(id)}refresh()}
+var debrief=null;function startDelivery(id,quick=false){debrief=null;resultKey=null;if(solarOverview){solarOverview.dispose();solarOverview=null}endDelivery();mission.reset();mission.phase='delivery';flight.reset();homePose();zone.cx=null;clear(world);planet=null;ring=null;beacon=null;activeStation=null;delivery.start(id,solarTime);delivery.orbitRate=comfortable()?COMFORT_ORBIT_RATE:DESKTOP_ORBIT_RATE;deliveryAssist=!comfortable()&&delivery.course.assist;comfortFlight.reset();blink=null;fadeSphere.visible=false;thrust=0;nav.setCourse(20000,delivery.course.speed);nav.bounds={x:[-20000,20000],y:[-20000,20000],z:[-20000,20000]};nav.maxSpeed=comfortable()?COMFORT_LIMIT:delivery.course.maxSpeed;nav.setSpeed(comfortable()?16:delivery.course.speed);if(comfortable()){[nav.x,nav.y,nav.z]=delivery.safeMotion([0,0,0],[0,0,0]);delivery.last=[nav.x,nav.y,nav.z];rig.position.set(nav.x,nav.y,nav.z)}$('speed').max=String(nav.maxSpeed);$('speed').value=String(nav.speed);$('settingsPanel').hidden=true;deliveryScene=new DeliveryScene(scene,delivery,STATIONS,tex);deliveryReady=false;deliveryHudAt=0;cue('ok');announce('countdown',{destination:id});delivery.intro=false;introHome=[nav.x,nav.y,nav.z];if(!quick){delivery.armed=false;if(renderer.xr.isPresenting)vrBrief=true;else showBriefing(id)}refresh()}
 function buzz(strength,ms,only){for(const c of only?[only]:controllers){const g=c.userData.input?.gamepad;try{const h=g?.hapticActuators?.[0];if(h?.pulse)h.pulse(strength,ms);else g?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:strength,weakMagnitude:strength})}catch{}}}
 const BUZZ={crash:[1,320],gameOver:[.8,400],complete:[.7,260],delivered:[.6,180],launch:[.5,140],pickup:[.5,120],return:[.4,100],release:[.4,100],dropReady:[.3,80]};function buzzEvent(e){const b=BUZZ[e];if(b&&renderer.xr.isPresenting)buzz(b[0],b[1])}
 function vrResetView(){if(mission.phase==='delivery'||mission.phase==='free'){nav.setOrientation(0,0);applyOrientation()}else if(mission.phase!=='travel')homePose();buzz(.3,50)}
@@ -315,8 +315,8 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 if(['localhost','127.0.0.1'].includes(location.hostname)){window.cargoPreviewD=delivery;window.cargoPreviewPickables=()=>pickables;window.cargoPreviewPick=()=>pickables.map(m=>[m.position.x.toFixed(2),m.position.y.toFixed(2),m.position.z,!!m.userData.action].join(','));window.cargoPreviewGearOpen=()=>vrSettingsOpen;window.cargoPreviewNav=nav;window.cargoPreviewSfx=shipSfx;window.cargoPreviewScene=()=>deliveryScene;window.cargoPreviewFX=()=>thrusterFX;window.cargoPreviewIdle=s=>{lastActivityAt=performance.now()-(IDLE_RETURN_MS-s*1000)};window.cargoPreviewRadar=()=>deliveryRadar?.userData.canvas;window.cargoPreviewApply=()=>applyOrientation();window.cargoPreviewDrain=r=>{delivery.energy=delivery.budget*r};window.cargoPreviewVR=name=>{refresh();({menu:vrMenu,brief:()=>vrBriefing(delivery),hud:()=>vrHud(delivery),prompt:()=>vrPrompt(delivery),count:()=>vrCountdown(delivery),intro:vrIntro,result:()=>vrResult(delivery),card:()=>{debrief={stage:'card'};vrStarCard(delivery)},answered:()=>{debrief={stage:'answered',choice:0,...gradeAnswer(delivery.id,0)};vrStarCard(delivery)},quiz:()=>vrQuiz(delivery)})[name]?.()};Object.defineProperty(window,'cargoPreviewState',{get:()=>({phase:delivery.phase,position:[nav.x,nav.y,nav.z],time:delivery.time,index:delivery.index,ready:delivery.ready,assist:deliveryAssist,keys:[...keys],speed:nav.speed,comfort:comfortable(),orbitalRate:delivery.orbitRate,thrust,delivered:delivery.delivered,countdown:delivery.countdown,target:delivery.target,pods:delivery.pods.map(p=>p.pos),elapsed:delivery.elapsed,score:delivery.score.total,result:delivery.result,debrief,energy:delivery.energyRatio,flown:delivery.flown,remainingKm:delivery.remainingKm,total:delivery.score})})}
 
 // ---- Play zone: walk around inside a circle; outside it the game pauses, the world hides (passthrough in AR mode) and a panel offers re-centre / home ----
-const previewMode=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('vrpreview');const ZONE_SIZES=[.6,.9,1.3],ZONE_LABEL=['เล็ก','กลาง','ใหญ่'];let zoneSize=1,zoneCam=false,arOk=false;
-try{const a=localStorage.getItem('scp-zone-size');if(a!==null&&[0,1,2].includes(Number(a)))zoneSize=Number(a);zoneCam=localStorage.getItem('scp-zone-cam')==='on'}catch{}
+const previewMode=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('vrpreview');const ZONE_SIZES=[.9,1.3,1.8,Infinity],ZONE_LABEL=['เล็ก','กลาง','ใหญ่','ปิด'];let zoneSize=1,zoneCam=false,arOk=false;
+try{const a=localStorage.getItem('scp-zone-size');if(a!==null&&[0,1,2,3].includes(Number(a)))zoneSize=Number(a);zoneCam=localStorage.getItem('scp-zone-cam')==='on'}catch{}
 const zone={cx:null,cz:null,out:false,hidden:[],bg:null,group:new T.Group(),pick:[],xrMode:'vr',head:new T.Vector3(),dir:new T.Vector3(),tmp:new T.Vector3(),panel:null};
 zone.group.visible=false;rig.add(zone.group);
 zone.rim=new T.Mesh(new T.RingGeometry(.97,1,96).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x7be8ff,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
@@ -325,7 +325,7 @@ zone.group.add(zone.rim,zone.wall);
 if(navigator.xr?.isSessionSupported)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{arOk=!!ok}).catch(()=>{});
 const updateAmbLabel=()=>{$('ambVol').textContent='เสียงบรรยากาศยาน: '+AMBIENT_LABELS[shipSfx.level]};updateAmbLabel();$('ambVol').onclick=()=>{shipSfx.setLevel(shipSfx.level+1);updateAmbLabel();shipSfx.ui('toggle')};
 const updateZoneLabels=()=>{$('zoneSize').textContent='วงเล่น: '+ZONE_LABEL[zoneSize];$('zoneCam').textContent='กล้องนอกวง: '+(zoneCam?'เปิด':'ปิด')};updateZoneLabels();
-$('zoneSize').onclick=()=>{zoneSize=(zoneSize+1)%3;try{localStorage.setItem('scp-zone-size',String(zoneSize))}catch{}updateZoneLabels()};
+$('zoneSize').onclick=()=>{zoneSize=(zoneSize+1)%4;try{localStorage.setItem('scp-zone-size',String(zoneSize))}catch{}updateZoneLabels()};
 $('zoneCam').onclick=()=>{zoneCam=!zoneCam;try{localStorage.setItem('scp-zone-cam',zoneCam?'on':'off')}catch{}updateZoneLabels()};
 function zoneCenterHere(){zone.cx=zone.head.x;zone.cz=zone.head.z}
 function zoneMainDraw(ctx,W,H){ctx.clearRect(0,0,W,H);cardBg(ctx,W,H,true);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#eefaff';ctx.font='bold 62px Sarabun, sans-serif';ctx.fillText(zone.reason==='wake'?'ยินดีต้อนรับกลับ':'คุณออกนอกวงเล่นแล้ว',W/2,92);ctx.fillStyle='#d8f5ff';ctx.font='36px Sarabun, sans-serif';ctx.fillText(zone.reason==='wake'?'เกมหยุดไว้ให้ · ยืนในจุดที่สะดวกแล้วกดปุ่มบนจอย':'เกมหยุดชั่วคราว · ก้าวกลับเข้าวงเพื่อเล่นต่อ',W/2,170);
@@ -353,10 +353,11 @@ function zoneUpdate(){if(!renderer.xr.isPresenting||previewMode){if(zone.out&&!z
  renderer.xr.getCamera().getWorldPosition(zone.head);rig.updateMatrixWorld(true);rig.worldToLocal(zone.head);if(zone.head.y<.3)return;
  if(zone.cx===null)zoneCenterHere();
  const R=ZONE_SIZES[zoneSize],dx=zone.head.x-zone.cx,dz=zone.head.z-zone.cz,d=Math.hypot(dx,dz),near=Math.min(1,Math.max(0,(d/R-.55)/.4));
+ if(!isFinite(R)){zone.near=0;zone.group.visible=false;if(zone.out&&!zone.force)zoneRestore();return}
  zone.group.visible=true;zone.rim.position.set(zone.cx,.02,zone.cz);zone.rim.scale.set(R,1,R);zone.wall.position.set(zone.cx,1.2,zone.cz);zone.wall.scale.set(R,1,R);
  zone.near=near;zone.rim.material.opacity=zone.out?.9:near*.85;zone.wall.material.opacity=zone.out?.18:near*.22;
  if(zone.wake&&!zone.out){zone.wake=false;zone.pinned=true;zoneLeave('wake')}
- else if(!zone.out&&d>R)zoneLeave();else if(zone.out&&!zone.pinned&&d<R*.8)zoneRestore();
+ else if(!zone.out&&d>R){zone.outAt=zone.outAt||performance.now();if(performance.now()-zone.outAt>500)zoneLeave()}else if(!zone.out)zone.outAt=0;if(false);else if(zone.out&&!zone.pinned&&d<R*.8)zoneRestore();
  if(zone.out){zoneKeepPickables();const down=zoneAnyButton();if(!down)zone.armed=true;else if(zone.armed){zoneCenterHere();buzz(.4,60);zoneRestore()}}}
 window.cargoPreviewZone=on=>{zone.force=on;on?zoneLeave():zoneRestore();const p=zone.panel;return p?JSON.stringify({panel:p.getWorldPosition(new T.Vector3()).toArray(),cam:camera.getWorldPosition(new T.Vector3()).toArray(),vis:[p.visible,zone.group.visible,rig.visible],parent:p.parent===zone.group,kids:p.children.length}):"none"};
 
@@ -391,5 +392,7 @@ renderer.setAnimationLoop(t=>{
   const playing=mission.phase==='delivery'&&['pickup','route','return','drop'].includes(delivery.phase);let rock=null;if(playing&&deliveryScene?.rocks?.length){let best=1e9;for(const o of deliveryScene.rocks){const dd=o.position.distanceTo(rig.position)-(o.scale.x||1);if(dd<best){best=dd;rock={x:o.position.x,y:o.position.y,z:o.position.z,dist:Math.max(0,dd)}}}}
   shipSfx.update(dt,{energy:delivery.energyRatio??1,playing,rock,zoneNear:zone.out?0:zone.near||0})}shipBank+=(T.MathUtils.clamp(shipBankInput,-1,1)*.26-shipBank)*(1-Math.exp(-dt*4.5));applyOrientation();thrusterFX.update(dt,engineLevel,boosting,reverseLevel);shadowQuality.update(t,sun,true);renderer.render(scene,camera)
 });
+
+
 
 
