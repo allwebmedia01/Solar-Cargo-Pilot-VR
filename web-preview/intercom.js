@@ -36,7 +36,7 @@ export class Intercom{
  once(id,key=id){if(this.seen.has(key))return;this.seen.add(key);this.say(id)}
  reset(){this.seen.clear();this.idleIn=20;this.lastPhase='';this.queue=null}
  event(name){const map={pickup:'pickup',delivered:'delivered',launch:'return',crash:'crash',empty:'empty',complete:'complete'};if(map[name])this.say(map[name])}
- tick(dt,d){if(!d.course||!d.armed)return;const ph=d.phase;if(ph!==this.lastPhase){if(this.lastPhase===''&&ph==='countdown')this.reset();if(ph==='countdown')this.once('start');if(ph==='drop')this.once('approach','approach'+d.delivered);this.lastPhase=ph}
+ tick(dt,d){if(!d.course||!d.armed||d.quiz)return;const ph=d.phase;if(ph!==this.lastPhase){if(this.lastPhase===''&&ph==='countdown')this.reset();if(ph==='countdown')this.once('start');if(ph==='drop')this.once('approach','approach'+d.delivered);this.lastPhase=ph}
   if(d.energyRatio<.25&&['pickup','return','route','drop'].includes(ph))this.once('lowEnergy');
   if(ph==='route'&&d.remainingKm<d.course.km*.5)this.once('half','half'+d.delivered);
   if(['pickup','return','route'].includes(ph)){this.idleIn-=dt;if(this.idleIn<=0){this.idleIn=25+Math.random()*20;if(!this.playing){let i;do{i=Math.floor(Math.random()*IDLE.length)}while(i===this.idleLast&&IDLE.length>1);this.idleLast=i;this.say(IDLE[i])}}}}

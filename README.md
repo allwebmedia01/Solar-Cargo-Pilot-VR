@@ -82,3 +82,6 @@ Menu discs use real equatorial radii relative to Jupiter (Moon 1,737; Mercury 2,
 
 ## V2.0 / V2.1 — Prompt, countdown, toast, help, settings; VR parity
 Desktop/mobile: DOM prompt ("รับแคปซูล / ส่งแคปซูล"), countdown ring, toast, help sheet (?), grouped settings panel. VR: the 3D status panel now shows the same phase label with distance/time/capsules, and a 3D toast panel above the windshield reports pickups, deliveries, crashes and energy-out. Portrait phones keep the HUD below the two-row header.
+
+## V2.4 — Energy recharge quiz
+When energy drops below 25% (and again below 10%, max 2 per mission) the game pauses and asks an easy 3-choice question with a guide hint (`web-preview/quiz.js`, 14 questions). Correct = +30% energy; a wrong first try allows one retry for +15%; "ไว้ก่อน" skips. Keys 1-3 answer on desktop, 3D panels in VR. Time, energy drain and orbits are held while the quiz is open.
