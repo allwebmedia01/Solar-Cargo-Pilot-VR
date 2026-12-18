@@ -1,5 +1,7 @@
 // Comfort profile: no head-driven steering, target-following displacement or inertial drift.
 export const COMFORT_ORBIT_RATE=.04;
+// Desktop/mobile deliveries: planets drift slowly enough to be caught by a ship at cruise speed.
+export const DESKTOP_ORBIT_RATE=.12;
 export const COMFORT_CRUISE=16;
 export const COMFORT_BOOST=30;
 export const COMFORT_LIMIT=36;

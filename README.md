@@ -52,7 +52,33 @@ Capsule contact collects cargo without a button. Moving obstacle contact destroy
 Exactly one persistent capsule per delivery round. First launch after countdown; second only after first delivery. No periodic spawning or expiry. Gold pulsing world-space beacon follows capsule, gold radar marker and launch cue; beacon disappears on pickup. Capsule continues drifting with collision-safe movement. All V1.3 crash rules retained.
 
 ## V1.5 — VR Comfort
-Immersive VR automatically uses independent head look, manual ship movement, 30-degree yaw / 15-degree pitch snap turns with short black transitions, gradual acceleration capped at 36 scene units/s, no inertial drift on stick release, no automatic chase or orbital compensation, and no forced planet-boundary displacement. Orbit rate is 4% of the original exhibition animation during comfort mode (relative periods unchanged), not real time. Warp uses a brief fade. Desktop legacy controls preserved; append `&comfort=1` to preview the comfort profile. Physical Quest testing required.
+Immersive VR automatically uses independent head look, manual ship movement, 30-degree yaw snap turns with short black transitions and vertical stick movement for altitude, gradual acceleration capped at 36 scene units/s, no inertial drift on stick release, no automatic chase or orbital compensation, and no forced planet-boundary displacement. Orbit rate is 4% of the original exhibition animation during comfort mode (relative periods unchanged), not real time. Warp uses a brief fade. Desktop legacy controls preserved; append `&comfort=1` to preview the comfort profile. Physical Quest testing required.
 
 ## V1.6 — Result score
 Centered, ship-local result card in desktop and immersive VR: total score, elapsed time, delivered count, retry and level selection. 1000 points per delivered capsule, 100 per ordered gate, up to 1000 completion time bonus (reference 120/180/240 seconds per difficulty; faster earns more). On crash, only earned progress counts; no completion bonus. Score resets on retry, no leaderboard. Comfort V1.5 unchanged.
+
+
+## การบังคับยาน (SolarDrift)
+- PC: WASD เคลื่อนที่, Q/E ขึ้นลง, ลูกศรหันยาน, ลากเมาส์หรือเลื่อนเมาส์ชิดขอบจอเพื่อหัน, Shift เร่ง, Enter ส่งสัมภาระ, F เปิด/ปิดระบบช่วยหัน.
+- Quest: จอยซ้ายเคลื่อนที่, Trigger ซ้ายค้างเพื่อเร่งไปตามทิศที่ชี้, Grip ค้างเพื่อเบรก, จอยขวาซ้าย/ขวา snap turn 30° และขึ้น/ลงปรับระดับ, Trigger ขวาเลือกหรือส่งสัมภาระ, A เร่งเพิ่มในด่านส่งของ. VR เปิดหันยานตามศีรษะเป็นค่าเริ่มต้น (หันประมาณ 20° เพื่อหมุนยาน 30°); ปิดได้จากตั้งค่า.
+
+
+## V1.7 — Energy, distance and all planets
+Eight destinations ordered by real closest distance from Earth: Moon 363,300 km, Venus 38.2, Mars 54.6, Mercury 77.3, Jupiter 588, Saturn 1,195, Uranus 2,580, Neptune 4,300 million km (approximate closest approach; the Moon is mean perigee). Each trip is one straight leg: after pickup a dashed guide line and a pulsing marker point straight at the destination (it bends only to avoid a planet). Intermediate gates and power-ups are removed; moving rocks remain on Normal/Hard.
+Energy: cost per game unit flown scales with speed (reference 45 u/s), so boosting is fast but thirsty and stopping is free. Pickup flying is free; only delivery and return legs cost. Budget = ideal trip x margin (Easy 3, Normal 2, Hard 1.75); tuned so holding full boost fails on Normal/Hard while cruise-speed play finishes with spare energy. Empty tank ends the mission (no crash), keeping cargo score.
+Score (max 3,500 + 200 star-card bonus): 1,000 per delivered capsule; on completion up to 700 for time (par = 4 s + ideal distance / 110 u/s), 300 for energy left and 500 for route directness (ideal / flown). HUD shows real km remaining (game distance scaled to the real distance), time, capsules, energy bar and distance used. Game distances are compressed; HUD km are scaled from them. Planets drift at 12% of exhibition orbit speed on desktop/mobile (4% in VR comfort) so they can be caught; live distance can still exceed the closest-approach figure. Star cards now cover all eight destinations with distance and light-travel time.
+
+## V1.8 — Screen UI
+Desktop/mobile use DOM overlays (crisp, responsive); VR keeps the in-cabin panels. Flight HUD: distance left, time, capsules, energy bar (red pulse below 20
+## V1.8 — Screen UI
+Desktop/mobile use DOM overlays (crisp, responsive); VR keeps the in-cabin panels. Flight HUD: distance left, time, capsules, energy bar (red pulse below 20 percent). An edge arrow points to the capsule or destination when it is off-screen. A mission briefing card appears before the countdown (Enter/Space or button; skipped on retry). Result card: count-up score, per-category bars against targets and one tip. Star card highlights correct and wrong answers. Short landscape phones get a compact planet menu. VR was not re-tested.
+
+
+## Audio
+ตั้งค่าเพลง BGM ได้ 10 เพลงจากงาน SolarDriftVR (รวม Cosmic Drift) และปรับระดับเสียงได้ในเมนูตั้งค่า เพลงเริ่มหลังผู้เล่นโต้ตอบครั้งแรกและปรับโทนให้ทุ้มลง เอฟเฟกต์เครื่องยนต์ เร่ง รับของ เทียบท่า และชนสังเคราะห์เป็นเสียงย่านต่ำ ไม่มีไฟล์ VO.
+
+## V1.9 — True-scale planet menu
+Menu discs use real equatorial radii relative to Jupiter (Moon 1,737; Mercury 2,440; Mars 3,390; Venus 6,052; Neptune 24,622; Uranus 25,362; Saturn 58,232; Jupiter 69,911 km), with a 16 px minimum so the small bodies stay visible (they are therefore slightly enlarged); each card also states the size as a multiple of Earth. Saturn is drawn as layered SVG: far ring half behind the globe, near half in front, bands C/B/Cassini division/A with the Encke gap at their approximate real radii (ring outer edge 2.27 planet radii), tilted about 16 degrees with a 0.36 opening. Mission and star cards reuse the same drawing.
+
+## V2.0 / V2.1 — Prompt, countdown, toast, help, settings; VR parity
+Desktop/mobile: DOM prompt ("รับแคปซูล / ส่งแคปซูล"), countdown ring, toast, help sheet (?), grouped settings panel. VR: the 3D status panel now shows the same phase label with distance/time/capsules, and a 3D toast panel above the windshield reports pickups, deliveries, crashes and energy-out. Portrait phones keep the HUD below the two-row header.
