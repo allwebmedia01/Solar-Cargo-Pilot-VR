@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {models,cloneModel} from './real-models.js?v=3';
 // Lightweight procedural orbital stations: no asset downloads required.
 export function makeStation(id,accent){
  const root=new T.Group(), hull=new T.MeshStandardMaterial({color:0x8b9bac,metalness:.7,roughness:.45}),
@@ -28,5 +29,6 @@ export function makeStation(id,accent){
   box(0,.75,-1.5,.09,.58,.09,dark);
  }
  for(let i=0;i<8;i++){const a=i*Math.PI/4;box(Math.cos(a)*.98,Math.sin(a)*.98,-.21,.075,.075,.07,light)}
+ const fb=new T.Group();for(const c of [...root.children])fb.add(c);root.add(fb);const swap=()=>{const m=cloneModel('iss');if(m){m.scale.setScalar(.8);root.remove(fb);root.add(m)}};if(models.iss)swap();else models.ready.then(swap);
  return root;
 }

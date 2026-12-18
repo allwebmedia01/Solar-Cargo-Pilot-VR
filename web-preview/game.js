@@ -10,7 +10,7 @@ import {ComfortFlight,COMFORT_ORBIT_RATE,DESKTOP_ORBIT_RATE,COMFORT_LIMIT} from 
 import {SolarWorld} from './solar-world.js?v=12';
 import {makeNightLights} from './planetary-environment.js';
 import {Navigation,approachPose} from './navigation.js';
-import {makeStation} from './station.js';
+import {makeStation} from './station.js?v=2';
 import {ThrusterVFX} from './thruster-fx.js?v=3';
 import {createVisualQuality} from './visual-quality.js';
 import {HUD,hudScale} from './hud.js';
