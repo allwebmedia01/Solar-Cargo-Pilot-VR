@@ -125,4 +125,4 @@ body:has(#levelMenu:not([hidden])) header>img,body:has(#levelMenu:not([hidden]))
 @media(max-height:560px){#quiz h3{font-size:16px;margin:8px 0}#qGuide{font-size:12px}}
 
 /* V2.7 localhost VR preview hides the flat-page chrome, like the headset */
-.vrpreview header,.vrpreview footer{display:none!important}
+.vrpreview header,.vrpreview footer,.vrpreview #boostHold{display:none!important}
