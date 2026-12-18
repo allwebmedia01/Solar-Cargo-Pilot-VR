@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {QUIZ_BANK,pickQuiz,gradeQuiz,QUIZ_REFUEL,QUIZ_RETRY,QUIZ_MAX} from '../web-preview/quiz.js';
+import {Delivery} from '../web-preview/delivery.js';
+test('quiz bank is well formed',()=>{const ids=new Set();for(const x of QUIZ_BANK){assert.ok(x.q&&x.hint,x.id);assert.equal(x.c.length,3,x.id);assert.equal(new Set(x.c).size,3,x.id);assert.ok(!ids.has(x.id));ids.add(x.id)}assert.ok(QUIZ_BANK.length>=10)});
+test('pickQuiz shuffles, tracks the answer and avoids repeats',()=>{const asked=new Set(),seen=new Set();for(let i=0;i<QUIZ_BANK.length;i++){const q=pickQuiz(asked);assert.ok(!seen.has(q.id));seen.add(q.id);const src=QUIZ_BANK.find(x=>x.id===q.id);assert.equal(q.choices[q.answer],src.c[0]);assert.deepEqual([...q.choices].sort(),[...src.c].sort());assert.ok(gradeQuiz(q,q.answer).correct);assert.ok(!gradeQuiz(q,(q.answer+1)%3).correct)}assert.equal(seen.size,QUIZ_BANK.length);assert.ok(pickQuiz(asked))});
+test('refuel adds energy up to the budget and pauses the simulation while a quiz is open',()=>{const d=new Delivery();d.start('moon',0);d.armed=true;d.energy=d.budget*.1;d.refuel(QUIZ_REFUEL);assert.ok(Math.abs(d.energyRatio-.4)<1e-9);d.refuel(5);assert.equal(d.energyRatio,1);assert.ok(QUIZ_RETRY<QUIZ_REFUEL&&QUIZ_MAX>=1);d.phase='pickup';d.quiz={};const t=d.time;assert.deepEqual(d.update(.05,[0,0,0]),[]);assert.equal(d.time,t)});
