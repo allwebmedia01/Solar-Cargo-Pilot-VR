@@ -123,3 +123,6 @@ body:has(#levelMenu:not([hidden])) header>img,body:has(#levelMenu:not([hidden]))
 #quiz .choices button b{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:7px;background:#0b2233;border:1px solid #3b617b;font-size:13px}
 #qResult{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#0b2233;border:1px solid #2c4a60}#qResult b{display:block;color:#ffdf86;font-size:16px}#qResult p{margin:4px 0 0;color:#a8c4d6;font-size:13px}#qResult[hidden]{display:none}
 @media(max-height:560px){#quiz h3{font-size:16px;margin:8px 0}#qGuide{font-size:12px}}
+
+/* V2.7 localhost VR preview hides the flat-page chrome, like the headset */
+.vrpreview header,.vrpreview footer{display:none!important}
