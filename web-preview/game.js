@@ -350,7 +350,7 @@ function zoneRestore(){if(!zone.out)return;zone.out=false;zone.pinned=false;for(
 function zoneAnyButton(){let any=false;for(const c of controllers){const b=c.userData.input?.gamepad?.buttons;if(b&&b.some(x=>x.pressed||x.value>.5))any=true}return any}
 function zoneKeepPickables(){if(pickables.length!==zone.pick.length||pickables.some((p,i)=>p!==zone.pick[i])){pickables.length=0;pickables.push(...zone.pick)}}
 function zoneUpdate(){if(!renderer.xr.isPresenting||previewMode){if(zone.out&&!zone.force)zoneRestore();if(!zone.force){zone.cx=null;zone.group.visible=false}return}
- renderer.xr.getCamera().getWorldPosition(zone.head);rig.updateMatrixWorld(true);rig.worldToLocal(zone.head);if(zone.head.y<.3)return;
+ zone.head.copy(camera.position);if(zone.head.y<.3)return;   // headset pose in the rig's own space: ship flight (rig motion) never counts, only real steps
  if(zone.cx===null)zoneCenterHere();
  const R=ZONE_SIZES[zoneSize],dx=zone.head.x-zone.cx,dz=zone.head.z-zone.cz,d=Math.hypot(dx,dz),near=Math.min(1,Math.max(0,(d/R-.55)/.4));
  if(!isFinite(R)){zone.near=0;zone.group.visible=false;if(zone.out&&!zone.force)zoneRestore();return}
