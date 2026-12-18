@@ -29,17 +29,16 @@ export class ShipSfx{
  setEngine(level,boost){if(!this.ready){this.init();return}const t=this.ctx.currentTime,l=Math.max(0,Math.min(1,level));this.engLevel=l;
   if(this.eng){this.eng.gain.gain.setTargetAtTime(.12+l*.7,t,.35);this.eng.s.playbackRate.setTargetAtTime(.8+l*.45+(boost?.2:0),t,.4);this.engF.frequency.setTargetAtTime(400+l*3200,t,.4)}
   if(this.idle)this.idle.gain.gain.setTargetAtTime(.14*(1-l*.6),t,.4);
-  if(this.roar){this.roar.gain.gain.setTargetAtTime(boost?.35+l*.35:0,t,boost?.15:.6);this.roarF.frequency.setTargetAtTime(boost?2600:700,t,.3)}
+  if(this.roar){this.roar.gain.gain.setTargetAtTime(boost?.22+l*.18:0,t,boost?.3:.6);this.roarF.frequency.setTargetAtTime(boost?1050:520,t,.4)}
   if(boost&&!this.boostWas){this.shot('thruster',{g:.5,send:.35});this.shot('boom2',{g:.4,delay:.02})}this.boostWas=!!boost}
  // listener follows the pilot's head so positional alarms come from the right side of the room
  setListener(pos,fwd,up){if(!this.ctx)return;const L=this.ctx.listener;if(L.positionX){L.positionX.value=pos.x;L.positionY.value=pos.y;L.positionZ.value=pos.z;L.forwardX.value=fwd.x;L.forwardY.value=fwd.y;L.forwardZ.value=fwd.z;L.upX.value=up.x;L.upY.value=up.y;L.upZ.value=up.z}}
  // cockpit UI: very quiet mechanical ticks, nothing musical
  ui(kind){if(!this.init())return;
-  if(kind==='click')this.shot('impact',{g:.12,rate:2.6,lp:5200,send:.1});
-  else if(kind==='confirm')this.shot('door_close',{g:.16,rate:1.6,lp:6000,send:.15});
-  else if(kind==='deny')this.shot('impact',{g:.22,rate:.7,lp:1400,send:.2});
-  else if(kind==='toggle')this.shot('impact',{g:.12,rate:2,lp:4200,send:.1});
-  else if(kind==='open')this.shot('door_open',{g:.18,rate:1.3,lp:6000,send:.15});
+  if(kind==='click'||kind==='toggle')return;
+  else if(kind==='confirm')this.shot('door_close',{g:.09,rate:.8,lp:900,send:.08});
+  else if(kind==='deny')this.shot('impact',{g:.08,rate:.62,lp:650,send:.08});
+  else if(kind==='open')this.shot('door_open',{g:.12,rate:.82,lp:1100,send:.1});
   else if(kind==='warn')this.shot('field_b',{g:.35,rate:.8,send:.35})}
  event(name){if(!this.init())return;
   if(name==='launch'){this.shot('door_open',{g:.45,rate:.8,send:.4});this.shot('thruster',{g:.28,delay:.15,send:.4})}
@@ -51,14 +50,14 @@ export class ShipSfx{
   else if(name==='complete'){this.shot('field_a',{g:.4,rate:.8,send:.6});this.shot('field_b',{g:.35,delay:.35,rate:.75,send:.6})}
   else if(name==='crash')this.crash();
   else if(name==='gameOver'){this.shot('boom2',{g:.55,lp:900});this.shot('field_b',{g:.3,delay:.1,rate:.5,send:.5})}
-  else if(name==='countdown'){this.shot('door_close',{g:.1,rate:2,lp:4500,send:.2})}}
+  else if(name==='countdown'){this.shot('door_close',{g:.06,rate:.8,lp:800,send:.08})}}
  crash(){this.shot('impact',{g:.9,rate:.8,send:.4});this.shot('crunch',{g:.7,delay:.03,send:.4});this.shot('boom',{g:.8,delay:.02,lp:900});this.shot('field_b',{g:.25,delay:.4,rate:.45,send:.6})}
  // alarms, ticking things (call every frame)
  update(dt,{energy=1,playing=false,rock=null,zoneNear=0}={}){if(!this.ready||this.audio.muted)return;const ctx=this.ctx;
   // low energy: slow, muted heartbeat-style thud like film sound design; faster as the tank empties
   if(playing&&energy<.25){this.lowTimer-=dt;if(this.lowTimer<=0){this.lowTimer=.7+energy*3;this.shot('boom',{g:.5,lp:420,rate:1.1,send:.4});this.shot('boom',{g:.35,lp:420,rate:1.3,delay:.22,send:.4})}}else this.lowTimer=0;
   // nearest rock: positioned ticking from its direction; faster when close
-  if(playing&&rock&&rock.dist<60){this.rockTimer-=dt;if(this.rockTimer<=0){const near=1-Math.max(0,rock.dist-8)/52;this.rockTimer=.25+(1-near)*1.0;const p=ctx.createPanner();p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=6;p.rolloffFactor=.8;p.positionX.value=rock.x;p.positionY.value=rock.y;p.positionZ.value=rock.z;p.connect(this.audio.sfxGain);this.shot('impact',{g:.2+near*.35,rate:1.7+near*.5,lp:3500,dest:p});setTimeout(()=>p.disconnect(),700)}}else this.rockTimer=0;
+  if(playing&&rock&&rock.dist<60){this.rockTimer-=dt;if(this.rockTimer<=0){const near=1-Math.max(0,rock.dist-8)/52;this.rockTimer=.8+(1-near)*1.6;const p=ctx.createPanner();p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=6;p.rolloffFactor=.8;p.positionX.value=rock.x;p.positionY.value=rock.y;p.positionZ.value=rock.z;p.connect(this.audio.sfxGain);this.shot('impact',{g:.08+near*.1,rate:.72,lp:750,dest:p,send:0});setTimeout(()=>p.disconnect(),700)}}else this.rockTimer=0;
   // approaching the edge of the play zone
   if(zoneNear>.01){this.zoneTimer-=dt;if(this.zoneTimer<=0){this.zoneTimer=1.1-zoneNear*.6;this.shot('field_b',{g:.08+zoneNear*.18,rate:.7,send:.4})}}}
 }
